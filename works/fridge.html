@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>食材管理アプリ ｜ カネコリサのポートフォリオ</title>
+  <meta name="description" content="買った・使ったを記録して在庫を計算する、Spring BootのWebアプリ。要件定義・設計（手描き）・実装・テストの記録。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Klee+One:wght@600&display=swap">
+  <link rel="stylesheet" href="works.css">
+</head>
+<body>
+
+  <header class="work-header">
+    <a class="back-link" href="../index.html#projects">← 作品一覧へ戻る</a>
+  </header>
+
+  <main class="work">
+
+    <!-- ===== 概要（30秒で分かる部分） ===== -->
+    <section>
+      <div class="label">01 ・ 公開準備中</div>
+      <h1 class="work-title">食材管理アプリ</h1>
+      <div class="hero-media" style="background:#E3F1EC">
+        <!-- 在庫確認画面のスクショができたら差し替え -->
+        <img src="sketches/fridge-hero.png" alt="食材管理アプリの在庫確認画面">
+      </div>
+      <p class="lead">食材の「買った」「使った」を記録すると、冷蔵・冷凍・常温ごとに在庫を計算し、期限が近いものから表示するWebアプリです。</p>
+      <div class="summary">
+        <dl class="facts">
+          <div><dt>制作開始</dt><dd>2026年10月23日</dd></div>
+          <div><dt>体制</dt><dd>一人（設計・実装）</dd></div>
+          <div><dt>状態</dt><dd>機能はほぼ完成、公開デモ準備中</dd></div>
+        </dl>
+        <ul class="chips">
+          <li>Java</li><li>Spring Boot</li><li>Thymeleaf</li><li>Spring Data JPA</li><li>PostgreSQL</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 工程ナビ ===== -->
+    <nav class="process-nav" aria-label="開発工程">
+      <ol>
+        <li><a href="#requirements">要件定義</a></li>
+        <li><a href="#design" class="is-design">設計</a></li>
+        <li><a href="#implementation">実装</a></li>
+        <li><a href="#testing">テスト</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===== 1. 要件定義 ===== -->
+    <section id="requirements" class="phase">
+      <div class="phase-head">
+        <span class="phase-no">1</span>
+        <div>
+          <div class="phase-en">REQUIREMENTS</div>
+          <h2>要件定義 ― 何を作るか決める</h2>
+        </div>
+      </div>
+      <dl class="kv">
+        <dt>困りごと</dt>
+        <dd class="todo">[冷蔵庫で実際に困っていたこと ― 1〜2文]</dd>
+        <dt>使う人</dt>
+        <dd>自分（一人暮らしの食材管理）</dd>
+        <dt>必ず入れるもの</dt>
+        <dd>「買った」「使った」の記録／冷蔵・冷凍・常温ごとの在庫計算／期限が近い順の表示／入力ミスの修正・削除</dd>
+        <dt>あえて入れないもの</dt>
+        <dd>「期限が購入日より前か」のチェック。実際の使い方では例外がありうるため、柔軟さを優先した</dd>
+      </dl>
+    </section>
+
+    <!-- ===== 2. 設計（手描きメモ） ===== -->
+    <section id="design" class="phase phase--design">
+      <div class="phase-head">
+        <span class="phase-no">2</span>
+        <div>
+          <div class="phase-en">DESIGN</div>
+          <h2>設計 ― 手描きで組み立てる</h2>
+        </div>
+      </div>
+      <p class="sub">iPadのフリーボードで描いた設計メモです。①は作り始めた日（10月23日）に描いた原点です。タップすると大きく表示し、指でなぞるとルーペで拡大できます（パソコンはマウスを乗せるだけ）。</p>
+
+      <ul class="sketch-grid">
+        <li>
+          <a class="sketch-card" href="sketches/fridge-01-flow.png">
+            <img src="sketches/fridge-01-flow.png" alt="手描きの画面遷移。買った・使った・在庫確認の3画面のつながり" loading="lazy">
+            <span class="sketch-title">① 画面遷移（最初のたたき台）</span>
+            <span class="sketch-caption">「買った」「使った」「在庫確認」の3画面をどう行き来するか。</span>
+          </a>
+        </li>
+        <li>
+          <a class="sketch-card" href="sketches/fridge-02-layout.png">
+            <img src="sketches/fridge-02-layout.png" alt="手描きの画面レイアウト。左サイドバーと在庫確認のホーム画面" loading="lazy">
+            <span class="sketch-title">② 画面レイアウト</span>
+            <span class="sketch-caption">左サイドバー＋在庫確認をホームにした案。スマホでは縦に並ぶ。</span>
+          </a>
+        </li>
+        <li>
+          <a class="sketch-card" href="sketches/fridge-03-classes.png">
+            <img src="sketches/fridge-03-classes.png" alt="手描きの構成図。記録テーブルと、Controller・Service・Repositoryの役割分担" loading="lazy">
+            <span class="sketch-title">③ データとクラスの構成</span>
+            <span class="sketch-caption">記録テーブルの持ち方と、Controller → Service → Repository の役割分担。</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="text-version">
+        <span class="label">設計で決めたこと（テキスト版）</span>
+        <ul>
+          <li>品目は「買った回ごと」に別の記録。同じ品目＋同じ期限はまとめて表示</li>
+          <li>数量は「1個＝100」の整数で記録（半分使った、を小数なしで扱うため）</li>
+          <li>同じ品目名は同じ単位でしか登録できない</li>
+          <li>「記録の編集」画面で、買った・使った記録を日付順に1つの表で修正・削除</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 3. 実装 ===== -->
+    <section id="implementation" class="phase">
+      <div class="phase-head">
+        <span class="phase-no">3</span>
+        <div>
+          <div class="phase-en">IMPLEMENTATION</div>
+          <h2>実装 ― 設計をコードにする</h2>
+        </div>
+      </div>
+      <h3>しくみ</h3>
+      <ul>
+        <li>Spring BootでController・Service・Repositoryに役割を分け、画面はThymeleafで表示</li>
+        <li>在庫の計算をControllerからServiceへ移し、役割ごとにServiceを分け直した</li>
+      </ul>
+      <h3>途中で変えたこと</h3>
+      <div class="issue">
+        <p><b>気づいたこと</b>PostgreSQLにつないでいるつもりが、実際はH2（開発用のDB）で動いていた</p>
+        <p><b>対応</b>PostgreSQL 18へ切り替え、H2の設定と依存関係を削除した（2026年11月13日）</p>
+        <p class="todo"><b>学んだこと</b>[思い込みに気づいたきっかけと、次からどう確かめるか]</p>
+      </div>
+    </section>
+
+    <!-- ===== 4. テスト ===== -->
+    <section id="testing" class="phase">
+      <div class="phase-head">
+        <span class="phase-no">4</span>
+        <div>
+          <div class="phase-en">TESTING</div>
+          <h2>テスト ― 計算が正しいか確かめる <span class="status">これから</span></h2>
+        </div>
+      </div>
+      <p class="sub">実務で行う単体テスト・結合テストを、この作品で一通り経験する計画です。</p>
+      <dl class="kv">
+        <dt>単体テスト</dt>
+        <dd class="todo">[例：在庫計算のServiceをJUnitで確認。買った300・使った150 → 残り150 など、確かめるケースを3つ]</dd>
+        <dt>結合テスト</dt>
+        <dd class="todo">[例：買った記録を登録 → 在庫確認画面に正しく出るか]</dd>
+        <dt>手動確認</dt>
+        <dd class="todo">[ブラウザで操作して確かめた観点]</dd>
+      </dl>
+    </section>
+
+    <!-- ===== ふりかえり ===== -->
+    <section>
+      <h2>ふりかえり・次にやること</h2>
+      <ul>
+        <li>誰でも起動して触れる公開デモにする</li>
+        <li class="todo">[作ってみて分かったこと]</li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/lisa6w6asil/fridge-inventory">GitHubでコードを見る</a>
+      <a class="btn btn-outline" href="#">デモを触る <span class="todo">[公開後にURL]</span></a>
+    </div>
+
+  </main>
+
+  <script src="sketch-viewer.js" defer></script>
+</body>
+</html>
