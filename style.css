@@ -591,3 +591,15 @@
     0%, 100% { transform: scale(1); }
     50%      { transform: scale(0.55); }
   }
+  .work-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.work-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border-radius: 10px;
+  font-size: 15px; text-decoration: none;
+}
+.work-link--main { background: #5A4E9A; color: #fff; font-weight: 700; }
+.work-link--main:hover { background: #3E3473; color: #fff; }
+.work-link--sketch { border: 1.5px dashed #5A4E9A; color: #5A4E9A; font-family: 'Klee One', serif; }
+.work-link--sketch:hover { background: #F4F1FB; }
+.work-link:focus-visible { outline: 3px solid #5A4E9A; outline-offset: 3px; }
+.work-link-soon { font-family: 'Klee One', serif; font-size: 15px; color: #6B6577; }
