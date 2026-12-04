@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICE in WonderLand ｜ カネコリサのポートフォリオ</title>
+  <meta name="description" content="社内ハッカソン「ICE」に一人で参加して作った、Android向けのオムニバスゲーム。要件定義・設計（手描き）・実装・テストの記録。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Klee+One:wght@600&display=swap">
+  <link rel="stylesheet" href="works.css">
+</head>
+<body>
+
+  <header class="work-header">
+    <a class="back-link" href="../index.html#projects">← 作品一覧へ戻る</a>
+  </header>
+
+  <main class="work">
+
+    <!-- ===== 概要（30秒で分かる部分） ===== -->
+    <section>
+      <div class="label">03 ・ 完成・ハッカソン作品</div>
+      <h1 class="work-title">ICE in WonderLand</h1>
+      <div class="hero-media">
+        <!-- OP動画を載せるときは、この img を YouTube の iframe に置き換える -->
+        <img src="../ice.png" alt="ICE in WonderLand のタイトル画面">
+      </div>
+      <p class="lead">社内ハッカソン「ICE」に一人で参加して作った、Android向けのオムニバスゲームです。4つのミニゲームを収録し、約1分のオープニング動画もゼロから制作しました。構想・作画・プログラミングまで個人制作です。</p>
+      <div class="summary">
+        <dl class="facts">
+          <div><dt>制作期間</dt><dd>2025年1月7日〜3月25日ごろ</dd></div>
+          <div><dt>体制</dt><dd>一人（構想・作画・実装）</dd></div>
+          <div><dt>発表</dt><dd>テスト走行＋社内作品発表会（15分）</dd></div>
+        </dl>
+        <ul class="chips">
+          <li>Java</li><li>Android Studio</li><li>Fragment</li><li>Git / GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 工程ナビ ===== -->
+    <nav class="process-nav" aria-label="開発工程">
+      <ol>
+        <li><a href="#requirements">要件定義</a></li>
+        <li><a href="#design" class="is-design">設計</a></li>
+        <li><a href="#implementation">実装</a></li>
+        <li><a href="#testing">テスト</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===== 1. 要件定義 ===== -->
+    <section id="requirements" class="phase">
+      <div class="phase-head">
+        <span class="phase-no">1</span>
+        <div>
+          <div class="phase-en">REQUIREMENTS</div>
+          <h2>要件定義 ― 何を作るか決める</h2>
+        </div>
+      </div>
+      <dl class="kv">
+        <dt>目的</dt>
+        <dd class="todo">[なぜハッカソンに一人で出て、なぜゲームを選んだのか ― 1〜2文]</dd>
+        <dt>条件（制約）</dt>
+        <dd>一人で約2.5か月／Android端末で動くこと／15分の発表に収まること</dd>
+        <dt>必ず入れるもの</dt>
+        <dd>4つのミニゲーム、ステージ選択、オープニング動画、全クリア画面</dd>
+        <dt>ルール</dt>
+        <dd>海ステージから始まり、残りのステージは好きな順に挑戦。城ステージは最後</dd>
+        <dt>今回は見送り</dt>
+        <dd class="todo">[期間内に作らないと決めたもの（例：エンディング動画など）]</dd>
+      </dl>
+    </section>
+
+    <!-- ===== 2. 設計（手描きメモ） ===== -->
+    <section id="design" class="phase phase--design">
+      <div class="phase-head">
+        <span class="phase-no">2</span>
+        <div>
+          <div class="phase-en">DESIGN</div>
+          <h2>設計 ― 手描きで組み立てる</h2>
+        </div>
+      </div>
+      <p class="sub">iPadのフリーボードで描いた設計メモです。タップすると大きく表示し、指でなぞるとルーペで拡大できます（パソコンはマウスを乗せるだけ）。</p>
+
+      <!-- 画像を差し替えるときは href と src の両方を同じファイルにする -->
+      <ul class="sketch-grid">
+        <li>
+          <a class="sketch-card" href="sketches/ice-01-storyboard.png">
+            <img src="sketches/ice-01-storyboard.png" alt="手描きの絵コンテ。オープニング動画からステージ選択までをコマ割りで描いたもの" loading="lazy">
+            <span class="sketch-title">① 絵コンテ（OP〜ステージ選択）</span>
+            <span class="sketch-caption">オープニング動画からステージ選択までの流れを、コマ割りで描いたもの。</span>
+          </a>
+        </li>
+        <li>
+          <a class="sketch-card" href="sketches/ice-02-flow.png">
+            <img src="sketches/ice-02-flow.png" alt="手描きの画面遷移図。各ステージのつながりとクリア条件" loading="lazy">
+            <span class="sketch-title">② 画面遷移図</span>
+            <span class="sketch-caption">どの画面からどの画面へ進むか。クリア条件と、城ステージが最後になる理由。</span>
+          </a>
+        </li>
+        <li>
+          <a class="sketch-card" href="sketches/ice-03-fragment.png">
+            <img src="sketches/ice-03-fragment.png" alt="手描きの構成図。1つのActivityの上でステージごとのFragmentを入れ替えるしくみ" loading="lazy">
+            <span class="sketch-title">③ Fragment構成図</span>
+            <span class="sketch-caption">1つのActivityの上で、ステージごとのFragmentを入れ替えるしくみ。</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- 手書きが読めない人・スマホ向けに、同じ内容を文字でも置く -->
+      <div class="text-version">
+        <span class="label">画面の流れ（テキスト版）</span>
+        <ol>
+          <li>オープニング動画</li>
+          <li>海ステージ（キャッチボール）</li>
+          <li>ステージ選択 ― 残りのステージは好きな順に挑戦</li>
+          <li>城ステージ（ストップウォッチ）＝ 最終ステージ</li>
+          <li>全クリア画面</li>
+        </ol>
+        <p class="todo">[要確認：この順番は構想版。発表版で実際にどう動いたかに合わせて直す]</p>
+      </div>
+    </section>
+
+    <!-- ===== 3. 実装 ===== -->
+    <section id="implementation" class="phase">
+      <div class="phase-head">
+        <span class="phase-no">3</span>
+        <div>
+          <div class="phase-en">IMPLEMENTATION</div>
+          <h2>実装 ― 設計をコードにする</h2>
+        </div>
+      </div>
+      <h3>しくみ</h3>
+      <ul>
+        <li>画面切り替えにFragmentを採用（Javaの師匠の助言）。ステージごとにFragmentを分けて管理</li>
+        <li class="todo">[1つのFragmentが何を担当し、どうやって次の画面へ渡すかを1行で]</li>
+      </ul>
+      <h3>苦労したこと</h3>
+      <ul>
+        <li class="todo">[実装でいちばん詰まったところと、どう抜けたか]</li>
+      </ul>
+      <h3>外部のコード・ツール</h3>
+      <ul>
+        <li>海ステージ（キャッチボール）は、ゲーム制作練習用に公開されていたコードをもとにしています <span class="todo">[出典URL]</span></li>
+        <li>制作中はChatGPTも補助として使いました</li>
+      </ul>
+    </section>
+
+    <!-- ===== 4. テスト ===== -->
+    <section id="testing" class="phase">
+      <div class="phase-head">
+        <span class="phase-no">4</span>
+        <div>
+          <div class="phase-en">TESTING</div>
+          <h2>テスト ― 発表で止まらないか確かめる</h2>
+        </div>
+      </div>
+      <dl class="kv">
+        <dt>方法</dt>
+        <dd>発表前のテスト走行で、通しプレイを手動で確認</dd>
+        <dt>見る点</dt>
+        <dd class="todo">[通しで確認した観点：全ステージ遷移、クリア判定、動画再生 など実際に見たもの]</dd>
+      </dl>
+      <div class="issue">
+        <p><b>見つけた問題</b>海ステージでリトライすると、アプリが落ちることがあった</p>
+        <p><b>その場の対応</b>発表を止めないため、何が起きてもクリアになるよう変更した（暫定対応）</p>
+        <p class="todo"><b>本来の直し方</b>[原因の見当と、時間があればどう直すか]</p>
+      </div>
+    </section>
+
+    <!-- ===== ふりかえり ===== -->
+    <section>
+      <h2>ふりかえり・次にやること</h2>
+      <ul>
+        <li class="todo">[発表で落ちかけた経験から学んだこと]</li>
+        <li>雪山ステージを、主人公も滑る氷すべりパズルとしてWeb版で作り直し中</li>
+        <li>15パズル（家）と雪山パズルを、Web版の構造に合わせてAndroid版でも作り直す予定</li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/lisa6w6asil">GitHubでコードを見る</a>
+      <a class="btn btn-outline" href="#">OP動画を見る <span class="todo">[YouTube限定公開URL]</span></a>
+    </div>
+
+  </main>
+
+  <script src="sketch-viewer.js" defer></script>
+</body>
+</html>
