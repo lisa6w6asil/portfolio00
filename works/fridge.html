@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Klee+One:wght@600&display=swap">
   <link rel="stylesheet" href="works.css">
+  <link rel="stylesheet" href="screens.css">
 </head>
 <body>
 
@@ -22,14 +23,22 @@
     <section>
       <div class="label">01 ・ 公開準備中</div>
       <h1 class="work-title">食材管理アプリ</h1>
-      <div class="hero-media" style="background:#E3F1EC">
-        <!-- 在庫確認画面のスクショができたら差し替え -->
-        <img src="sketches/fridge-hero.png" alt="食材管理アプリの在庫確認画面">
+
+      <!-- パソコン画面とスマホ画面を重ねて、レスポンシブ対応を一目で見せる -->
+      <div class="hero-stage">
+        <figure class="frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080</span></div>
+          <img src="screens/fridge-stock.png" alt="パソコンで見た在庫確認画面。左にメニュー、右に冷蔵・冷凍ごとの在庫カード" width="1440" height="771">
+        </figure>
+        <figure class="phone">
+          <img src="screens/fridge-stock-mobile.png" alt="スマホで見た在庫確認画面。メニューが上に並び、在庫カードが縦に並ぶ" width="480" height="848">
+        </figure>
       </div>
+
       <p class="lead">食材の「買った」「使った」を記録すると、冷蔵・冷凍・常温ごとに在庫を計算し、期限が近いものから表示するWebアプリです。</p>
       <div class="summary">
         <dl class="facts">
-          <div><dt>制作開始</dt><dd>2026年10月23日</dd></div>
+          <div><dt>制作開始</dt><dd>2026年夏</dd></div>
           <div><dt>体制</dt><dd>一人（設計・実装）</dd></div>
           <div><dt>状態</dt><dd>機能はほぼ完成、公開デモ準備中</dd></div>
         </dl>
@@ -60,7 +69,7 @@
       </div>
       <dl class="kv">
         <dt>困りごと</dt>
-        <dd class="todo">[冷蔵庫で実際に困っていたこと ― 1〜2文]</dd>
+        <dd class="todo">買ったまま使わずに腐らせる</dd>
         <dt>使う人</dt>
         <dd>自分（一人暮らしの食材管理）</dd>
         <dt>必ず入れるもの</dt>
@@ -79,28 +88,28 @@
           <h2>設計 ― 手描きで組み立てる</h2>
         </div>
       </div>
-      <p class="sub">iPadのフリーボードで描いた設計メモです。①は作り始めた日（10月23日）に描いた原点です。タップすると大きく表示し、指でなぞるとルーペで拡大できます（パソコンはマウスを乗せるだけ）。</p>
+      <p class="sub">iPadのフリーボードで描いた設計メモです。①は作り始めた頃に描いた原点です。タップすると大きく表示し、指でなぞるとルーペで拡大できます（パソコンはマウスを乗せるだけ）。</p>
 
-      <ul class="sketch-grid">
+      <ul class="sketch-grid sketch-grid--natural">
         <li>
-          <a class="sketch-card" href="sketches/fridge-01-flow.png">
-            <img src="sketches/fridge-01-flow.png" alt="手描きの画面遷移。買った・使った・在庫確認の3画面のつながり" loading="lazy">
-            <span class="sketch-title">① 画面遷移（最初のたたき台）</span>
-            <span class="sketch-caption">「買った」「使った」「在庫確認」の3画面をどう行き来するか。</span>
+          <a class="sketch-card" href="screens/fridge-01-flow.png">
+            <img src="screens/fridge-01-flow.png" alt="手描きの画面遷移。在庫確認・買った・使ったの画面のつながりと、フォルダ構成を会社の部署にたとえたメモ" loading="lazy" width="814" height="618">
+            <span class="sketch-title">① 画面遷移とフォルダ構成（最初のたたき台）</span>
+            <span class="sketch-caption">3画面の行き来と、src/main の各フォルダを「会社の部署」にたとえて整理。</span>
           </a>
         </li>
         <li>
-          <a class="sketch-card" href="sketches/fridge-02-layout.png">
-            <img src="sketches/fridge-02-layout.png" alt="手描きの画面レイアウト。左サイドバーと在庫確認のホーム画面" loading="lazy">
-            <span class="sketch-title">② 画面レイアウト</span>
-            <span class="sketch-caption">左サイドバー＋在庫確認をホームにした案。スマホでは縦に並ぶ。</span>
+          <a class="sketch-card" href="screens/fridge-02-structure.png">
+            <img src="screens/fridge-02-structure.png" alt="手描きの構成図。旧構成と新構成を比べ、Controller・Service・Repositoryの役割分担を示したもの" loading="lazy" width="584" height="678">
+            <span class="sketch-title">② 構成の見直し（旧 → 新）</span>
+            <span class="sketch-caption">窓口（Controller）が書庫係に直接頼んでいた形から、経理部（Service）を通す形へ。</span>
           </a>
         </li>
-        <li>
-          <a class="sketch-card" href="sketches/fridge-03-classes.png">
-            <img src="sketches/fridge-03-classes.png" alt="手描きの構成図。記録テーブルと、Controller・Service・Repositoryの役割分担" loading="lazy">
-            <span class="sketch-title">③ データとクラスの構成</span>
-            <span class="sketch-caption">記録テーブルの持ち方と、Controller → Service → Repository の役割分担。</span>
+        <li class="is-wide">
+          <a class="sketch-card" href="screens/fridge-03-controller.png">
+            <img src="screens/fridge-03-controller.png" alt="手描きのメモ。Home・Purchase・Usage・Stockの4つのControllerを、お店の窓口係にたとえて役割を説明したもの" loading="lazy" width="816" height="303">
+            <span class="sketch-title">③ Controllerは4つの窓口</span>
+            <span class="sketch-caption">Home・Purchase・Usage・Stock の各Controllerが、何を受け取って誰に渡すか。</span>
           </a>
         </li>
       </ul>
@@ -125,10 +134,36 @@
           <h2>実装 ― 設計をコードにする</h2>
         </div>
       </div>
+
+      <h3>できあがった画面</h3>
+      <ul class="screen-grid">
+        <li>
+          <figure class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080</span></div>
+            <img src="screens/fridge-purchase.png" alt="「買った」画面。品目名・数量・単位・カテゴリ・保存方法・消費期限・購入日の入力欄" loading="lazy" width="1440" height="771">
+            <figcaption><b>買った</b>1回分ずつ記録。数量は 0.5 のような小数も入力できます。</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080</span></div>
+            <img src="screens/fridge-usage.png" alt="「使った」画面。在庫のある品目だけがプルダウンに残りの数つきで並ぶ" loading="lazy" width="1440" height="771">
+            <figcaption><b>使った</b>在庫のある品目だけを、残りの数つきで選べます。残りより多くは記録できません。</figcaption>
+          </figure>
+        </li>
+        <li class="is-wide">
+          <figure class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080</span></div>
+            <img src="screens/fridge-records.png" alt="「記録の編集」画面。買った・使った記録が日付順に1つの表に並ぶ" loading="lazy" width="1440" height="771">
+            <figcaption><b>記録の編集</b>買った（＋）と使った（−）を日付順に1つの表へ。入力ミスはここから修正・削除します。</figcaption>
+          </figure>
+        </li>
+      </ul>
+
       <h3>しくみ</h3>
       <ul>
         <li>Spring BootでController・Service・Repositoryに役割を分け、画面はThymeleafで表示</li>
-        <li>在庫の計算をControllerからServiceへ移し、役割ごとにServiceを分け直した</li>
+        <li>在庫の計算をControllerからServiceへ移し、役割ごとにServiceを分け直した（設計メモ②）</li>
       </ul>
       <h3>途中で変えたこと</h3>
       <div class="issue">
@@ -163,7 +198,7 @@
       <h2>ふりかえり・次にやること</h2>
       <ul>
         <li>誰でも起動して触れる公開デモにする</li>
-        <li class="todo">[作ってみて分かったこと]</li>
+        <li class="todo">機能を追加するとメインの機能の形が崩れ追加しやすい構成を理解するのが難しかった</li>
       </ul>
     </section>
 
