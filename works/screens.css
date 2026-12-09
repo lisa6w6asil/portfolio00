@@ -188,3 +188,4 @@
   .analogy { grid-template-columns: 1fr; gap: 2px; }
   .analogy dd { margin-bottom: 8px; }
 }
+.back-link--bottom { margin-top: -36px; }
