@@ -5,114 +5,186 @@
 
 /* ---------- ブラウザ風の枠（明るい色。スクショ側の黒いバーは切り落とし済み） ---------- */
 .frame {
-    margin: 0;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 10px 28px rgba(60, 52, 90, 0.10);
-  }
-  .frame-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    height: 28px;
-    padding: 0 12px;
-    background: #F4F0EA;
-    border-bottom: 1px solid var(--line);
-  }
-  .frame-bar i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #DDD5CA;
-  }
-  .frame-bar span {
-    margin: 0 auto;
-    padding: 1px 14px;
-    border-radius: 999px;
-    background: var(--surface);
-    font-size: 11px;
-    line-height: 1.6;
-    color: var(--muted);
-    font-style: normal;
-  }
-  .frame img { width: 100%; }
-  
-  /* スマホ枠 */
-  .phone {
-    margin: 0;
-    padding: 8px;
-    background: var(--ink);
-    border-radius: 26px;
-    box-shadow: 0 14px 30px rgba(43, 42, 51, 0.25);
-  }
-  .phone img { border-radius: 19px; width: 100%; }
-  
-  /* ---------- ヒーロー：パソコン＋スマホを重ねる ---------- */
-  .hero-stage {
-    position: relative;
-    background: #E3F1EC;
-    border-radius: 16px;
-    padding: 6% 20% 9% 5%;
-  }
-  .hero-stage .phone {
-    position: absolute;
-    right: 4%;
-    bottom: 7%;
-    width: 19%;
-    padding: 5px;
-    border-radius: 18px;
-  }
-  .hero-stage .phone img { border-radius: 13px; }
-  @media (max-width: 520px) {
-    .hero-stage { padding: 7% 18% 10% 4%; }
-    .hero-stage .phone { width: 24%; right: 3%; padding: 3px; border-radius: 12px; }
-    .hero-stage .phone img { border-radius: 9px; }
-    .frame-bar { height: 18px; padding: 0 8px; gap: 4px; }
-    .frame-bar i { width: 6px; height: 6px; }
-    .frame-bar span { display: none; }
-  }
-  
-  /* ---------- 実装セクションの画面一覧 ---------- */
-  .screen-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 20px;
-    padding: 0;
-    margin: 4px 0 0;
-    list-style: none;
-  }
-  .screen-grid .is-wide { grid-column: 1 / -1; }
-  .screen-grid figcaption {
-    padding: 12px 16px 14px;
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--ink-sub);
-    border-top: 1px solid var(--line);
-  }
-  .screen-grid figcaption b {
-    display: block;
-    font-size: 15px;
-    color: var(--ink);
-  }
-  @media (max-width: 640px) {
-    .screen-grid { grid-template-columns: 1fr; }
-  }
-  
-  /* ---------- 手描き図：縦長・横長の比率をそのまま見せる ---------- */
-  /* 1段目：①横長ぎみ ＋ ②縦長 を同じ高さに（列幅＝画像の縦横比） */
-  .sketch-grid--natural {
-    grid-template-columns: 1.317fr 0.861fr;
-  }
-  .sketch-grid--natural .is-wide { grid-column: 1 / -1; }
-  .sketch-grid--natural .sketch-card img {
-    aspect-ratio: auto;
-    object-fit: initial;
-    padding: 6px;
-  }
-  @media (max-width: 640px) {
-    .sketch-grid--natural { grid-template-columns: 1fr; }
-  }
-  
-  .work .screen-grid { padding-left: 0; }
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(60, 52, 90, 0.10);
+}
+.frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  background: #F4F0EA;
+  border-bottom: 1px solid var(--line);
+}
+.frame-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #DDD5CA;
+}
+.frame-bar span {
+  margin: 0 auto;
+  padding: 1px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-style: normal;
+}
+.frame img { width: 100%; }
+
+/* スマホ枠 */
+.phone {
+  margin: 0;
+  padding: 8px;
+  background: var(--ink);
+  border-radius: 26px;
+  box-shadow: 0 14px 30px rgba(43, 42, 51, 0.25);
+}
+.phone img { border-radius: 19px; width: 100%; }
+
+/* ---------- ヒーロー：パソコン＋スマホを重ねる ---------- */
+.hero-stage {
+  position: relative;
+  background: #E3F1EC;
+  border-radius: 16px;
+  padding: 6% 20% 9% 5%;
+}
+.hero-stage .phone {
+  position: absolute;
+  right: 4%;
+  bottom: 7%;
+  width: 19%;
+  padding: 5px;
+  border-radius: 18px;
+}
+.hero-stage .phone img { border-radius: 13px; }
+@media (max-width: 520px) {
+  .hero-stage { padding: 7% 18% 10% 4%; }
+  .hero-stage .phone { width: 24%; right: 3%; padding: 3px; border-radius: 12px; }
+  .hero-stage .phone img { border-radius: 9px; }
+  .frame-bar { height: 18px; padding: 0 8px; gap: 4px; }
+  .frame-bar i { width: 6px; height: 6px; }
+  .frame-bar span { display: none; }
+}
+
+/* ---------- 実装セクションの画面一覧 ---------- */
+.screen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+  padding: 0;
+  margin: 4px 0 0;
+  list-style: none;
+}
+.screen-grid .is-wide { grid-column: 1 / -1; }
+.screen-grid figcaption {
+  padding: 12px 16px 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-sub);
+  border-top: 1px solid var(--line);
+}
+.screen-grid figcaption b {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .screen-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- 手描き図：縦長・横長の比率をそのまま見せる ---------- */
+/* 1段目：①横長ぎみ ＋ ②縦長 を同じ高さに（列幅＝画像の縦横比） */
+.sketch-grid--natural {
+  grid-template-columns: 1.317fr 0.861fr;
+}
+.sketch-grid--natural .is-wide { grid-column: 1 / -1; }
+.sketch-grid--natural .sketch-card img {
+  aspect-ratio: auto;
+  object-fit: initial;
+  padding: 6px;
+}
+@media (max-width: 640px) {
+  .sketch-grid--natural { grid-template-columns: 1fr; }
+}
+
+.work .screen-grid { padding-left: 0; }
+
+/* ---------- 公開デモへの案内 ---------- */
+.demo-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.demo-callout p { font-size: 13px; color: var(--muted); flex: 1 1 220px; }
+
+/* ---------- 設計メモ：1枚ずつ縦に並べ、下に文章をつける ---------- */
+.sketch-grid--stack {
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+.sketch-grid--stack > li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sketch-grid--stack .sketch-card { height: auto; }
+.sketch-grid--stack .sketch-card img {
+  aspect-ratio: auto;
+  object-fit: initial;
+  padding: 6px;
+}
+/* 縦長の図は大きくなりすぎないように */
+.sketch-grid--stack .is-portrait .sketch-card img {
+  width: auto;
+  max-width: 100%;
+  max-height: 520px;
+  margin: 0 auto;
+}
+
+/* 絵が見えなくても分かる文章 */
+.sketch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 4px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.sketch-text ul { padding-left: 1.2em; }
+.sketch-text code,
+.analogy code {
+  font-size: 0.9em;
+  background: var(--chip);
+  padding: 1px 6px;
+  border-radius: 6px;
+  word-break: break-all;
+}
+
+/* 「〇〇 ＝ △△」のたとえの表 */
+.analogy {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(10em, max-content) 1fr;
+  gap: 6px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.analogy dt { font-weight: 700; color: var(--ink); }
+.analogy dd { margin: 0; color: var(--ink-sub); }
+@media (max-width: 560px) {
+  .analogy { grid-template-columns: 1fr; gap: 2px; }
+  .analogy dd { margin-bottom: 8px; }
+}

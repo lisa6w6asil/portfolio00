@@ -603,3 +603,11 @@
 .work-link--sketch:hover { background: #F4F1FB; }
 .work-link:focus-visible { outline: 3px solid #5A4E9A; outline-offset: 3px; }
 .work-link-soon { font-family: 'Klee One', serif; font-size: 15px; color: #6B6577; }
+.work-link--demo{border:1.5px solid #5A4E9A;color:#5A4E9A;font-weight:700}
+.work-link--demo:hover{background:#F4F1FB}
+
+.card-img--shot{align-items:flex-end;padding:14px 14px 0;overflow:hidden}
+.card-img--shot .mini-frame{width:100%;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;overflow:hidden;box-shadow:0 6px 18px rgba(60,52,90,.10)}
+.card-img--shot .mini-bar{display:flex;gap:4px;align-items:center;height:14px;padding:0 7px;background:#F4F0EA;border-bottom:1px solid var(--line)}
+.card-img--shot .mini-bar i{width:5px;height:5px;border-radius:50%;background:#DDD5CA}
+.card-img--shot img{width:100%}

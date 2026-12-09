@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>食材管理アプリ ｜ カネコリサのポートフォリオ</title>
+  <title>冷蔵庫管理アプリ ｜ カネコリサのポートフォリオ</title>
   <meta name="description" content="買った・使ったを記録して在庫を計算する、Spring BootのWebアプリ。要件定義・設計（手描き）・実装・テストの記録。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,13 +21,13 @@
 
     <!-- ===== 概要（30秒で分かる部分） ===== -->
     <section>
-      <div class="label">01 ・ 公開準備中</div>
-      <h1 class="work-title">食材管理アプリ</h1>
+      <div class="label">01 ・ 公開中</div>
+      <h1 class="work-title">冷蔵庫管理アプリ</h1>
 
       <!-- パソコン画面とスマホ画面を重ねて、レスポンシブ対応を一目で見せる -->
       <div class="hero-stage">
         <figure class="frame">
-          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080</span></div>
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>fridge-inventory-xu14.onrender.com</span></div>
           <img src="screens/fridge-stock.png" alt="パソコンで見た在庫確認画面。左にメニュー、右に冷蔵・冷凍ごとの在庫カード" width="1440" height="771">
         </figure>
         <figure class="phone">
@@ -35,16 +35,20 @@
         </figure>
       </div>
 
-      <p class="lead">食材の「買った」「使った」を記録すると、冷蔵・冷凍・常温ごとに在庫を計算し、期限が近いものから表示するWebアプリです。</p>
+      <p class="lead">食材の「買った」「使った」を記録すると、冷蔵・冷凍・常温ごとに在庫を計算し、期限が近いものから表示するWebアプリ。</p>
       <div class="summary">
         <dl class="facts">
           <div><dt>制作開始</dt><dd>2026年夏</dd></div>
-          <div><dt>体制</dt><dd>一人（設計・実装）</dd></div>
-          <div><dt>状態</dt><dd>機能はほぼ完成、公開デモ準備中</dd></div>
+          <div><dt>体制</dt><dd>一人（設計・実装・公開）</dd></div>
+          <div><dt>状態</dt><dd>公開中（在庫を誰でも閲覧可能。記録は管理者のみ）</dd></div>
         </dl>
         <ul class="chips">
-          <li>Java</li><li>Spring Boot</li><li>Thymeleaf</li><li>Spring Data JPA</li><li>PostgreSQL</li>
+          <li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>Thymeleaf</li><li>Spring Data JPA</li><li>PostgreSQL</li><li>Docker</li><li>Render</li><li>Neon</li>
         </ul>
+        <div class="demo-callout">
+          <a class="btn btn-primary" href="https://fridge-inventory-xu14.onrender.com/" target="_blank" rel="noopener">公開デモを見る</a>
+          <p>無料サーバーのため、しばらく誰も見ていないと最初の表示まで1分ほどかかることがあります。</p>
+        </div>
       </div>
     </section>
 
@@ -64,14 +68,14 @@
         <span class="phase-no">1</span>
         <div>
           <div class="phase-en">REQUIREMENTS</div>
-          <h2>要件定義 ― 何を作るか決める</h2>
+          <h2>要件定義 ― 何を作るか</h2>
         </div>
       </div>
       <dl class="kv">
         <dt>困りごと</dt>
-        <dd class="todo">買ったまま使わずに腐らせる</dd>
+        <dd class="todo">買ったものや使ったものを忘れ、本当にほしい食材は買わず、すでにあるものを買うという買い物を繰り返していた</dd>
         <dt>使う人</dt>
-        <dd>自分（一人暮らしの食材管理）</dd>
+        <dd>自分（一人暮らしの食材管理）。閲覧は誰でも</dd>
         <dt>必ず入れるもの</dt>
         <dd>「買った」「使った」の記録／冷蔵・冷凍・常温ごとの在庫計算／期限が近い順の表示／入力ミスの修正・削除</dd>
         <dt>あえて入れないもの</dt>
@@ -88,41 +92,87 @@
           <h2>設計 ― 手描きで組み立てる</h2>
         </div>
       </div>
-      <p class="sub">iPadのフリーボードで描いた設計メモです。①は作り始めた頃に描いた原点です。タップすると大きく表示し、指でなぞるとルーペで拡大できます（パソコンはマウスを乗せるだけ）。</p>
+      <p class="sub">iPadのフリーボードで描いた設計メモ。①は作り始めた頃に描いた原点。図をタップすると大きく表示し、指でなぞるとルーペで拡大できる（パソコンはマウスを乗せるだけ）</p>
 
-      <ul class="sketch-grid sketch-grid--natural">
+      <ul class="sketch-grid sketch-grid--stack">
+
+        <!-- ① 画面遷移 -->
         <li>
-          <a class="sketch-card" href="screens/fridge-01-flow.png">
-            <img src="screens/fridge-01-flow.png" alt="手描きの画面遷移。在庫確認・買った・使ったの画面のつながりと、フォルダ構成を会社の部署にたとえたメモ" loading="lazy" width="814" height="618">
-            <span class="sketch-title">① 画面遷移とフォルダ構成（最初のたたき台）</span>
-            <span class="sketch-caption">3画面の行き来と、src/main の各フォルダを「会社の部署」にたとえて整理。</span>
+          <a class="sketch-card" href="sketches/fridge-01-flow.png">
+            <img src="sketches/fridge-01-flow.png" alt="手描きの画面遷移図。ホームから「買った」「使った」の入力画面へ進み、在庫確認画面に戻る流れ" loading="lazy" width="814" height="352">
+            <span class="sketch-title">① 画面遷移（最初のたたき台）</span>
           </a>
+          <div class="sketch-text">
+            <p>ホーム画面に「買った」「使った」「在庫確認」の3つの入口を置いた。</p>
+            <ul>
+              <li><b>買った</b>：品目名・数量・単位・カテゴリ・保存方法・消費期限を入力し、登録が終わったら在庫確認に戻る</li>
+              <li><b>使った</b>：今ある在庫から品目を選び、使った量を入力する</li>
+              <li><b>保存方法</b>：冷蔵・冷凍・常温の3つから、プルダウンで選ぶ</li>
+              <li><b>在庫確認</b>：冷蔵・冷凍・常温の3つに分けて並べ、品目ごとに数量と消費期限を表示する</li>
+            </ul>
+            <p>赤字のメモで決めたのは、「同じ品目で同じ消費期限のものは、まとめて1行で表示する」こと。黄色のメモは「余力があればレシピ検索ボタン」で、今後の追加候補として残している。</p>
+          </div>
         </li>
+
+        <!-- ② mainを会社で例える -->
         <li>
-          <a class="sketch-card" href="screens/fridge-02-structure.png">
-            <img src="screens/fridge-02-structure.png" alt="手描きの構成図。旧構成と新構成を比べ、Controller・Service・Repositoryの役割分担を示したもの" loading="lazy" width="584" height="678">
-            <span class="sketch-title">② 構成の見直し（旧 → 新）</span>
-            <span class="sketch-caption">窓口（Controller）が書庫係に直接頼んでいた形から、経理部（Service）を通す形へ。</span>
+          <a class="sketch-card" href="sketches/fridge-02-company.png">
+            <img src="sketches/fridge-02-company.png" alt="手描きのメモ。Spring Bootのフォルダ構成を、会社の部署や役職にたとえて説明したもの" loading="lazy" width="814" height="300">
+            <span class="sketch-title">② フォルダ構成を「会社」にたとえる</span>
           </a>
+          <div class="sketch-text">
+            <p>Spring Bootのフォルダの役割を覚えるために、<code>src/main</code> を「会社の営業フロア」にたとえた。</p>
+            <dl class="analogy">
+              <dt><code>com/example/fridge_inventory</code></dt><dd>会社の住所</dd>
+              <dt><code>FridgeInventoryApplication.java</code></dt><dd>会社の社長</dd>
+              <dt><code>controller</code></dt><dd>受付窓口</dd>
+              <dt><code>form</code></dt><dd>お客様(ユーザ)が書く申込用紙</dd>
+              <dt><code>repository</code></dt><dd>書庫係</dd>
+              <dt><code>dto</code></dt><dd>部署の間でやりとりする報告書</dd>
+              <dt><code>entity</code></dt><dd>台帳の書式</dd>
+              <dt><code>templates</code> / <code>static</code></dt><dd>お客様に渡す(ユーザがに見える)書類のひな形と、会社の内装</dd>
+              <dt><code>pom.xml</code></dt><dd>取引先リスト（外から取り寄せる道具の一覧）</dd>
+              <dt><code>src/test</code></dt><dd>品質チェック室</dd>
+            </dl>
+            <p>社長（<code>FridgeInventoryApplication.java</code>）は「開店」と言う（Runする）だけ。あとは総務部（Spring Boot）が開店準備をする。お店の電話回線をあける（<code>localhost:8080</code>）、社内規定を読む（<code>application.properties</code>）、社員をそれぞれの持ち場に座らせる、の3つ。</p>
+          </div>
         </li>
-        <li class="is-wide">
-          <a class="sketch-card" href="screens/fridge-03-controller.png">
-            <img src="screens/fridge-03-controller.png" alt="手描きのメモ。Home・Purchase・Usage・Stockの4つのControllerを、お店の窓口係にたとえて役割を説明したもの" loading="lazy" width="816" height="303">
+
+        <!-- ③ コントローラー説明 -->
+        <li>
+          <a class="sketch-card" href="sketches/fridge-03-controller.png">
+            <img src="sketches/fridge-03-controller.png" alt="手描きのメモ。Home・Purchase・Usage・Stockの4つのControllerを、お店の窓口係にたとえて役割を説明したもの" loading="lazy" width="816" height="303">
             <span class="sketch-title">③ Controllerは4つの窓口</span>
-            <span class="sketch-caption">Home・Purchase・Usage・Stock の各Controllerが、何を受け取って誰に渡すか。</span>
           </a>
+          <div class="sketch-text">
+            <p>Controllerを「お店の窓口係」にたとえて、4つの役割を分けた。</p>
+            <dl class="analogy">
+              <dt>HomeController</dt>
+              <dd>正面玄関の案内係。「入口はあちら」と在庫確認の画面へ案内する（リダイレクト）。</dd>
+              <dt>PurchaseController</dt>
+              <dd>「買った」の窓口（<code>/purchase</code>）。申込用紙（PurchaseForm）を渡し（GET）、記入済みの用紙を受け取る（POST）。<code>@Valid</code>で不備をチェックし、不備があれば返却、OKなら書庫係（PurchaseRepository）に渡す。最後に在庫の窓口へ案内する。</dd>
+              <dt>UsageController</dt>
+              <dd>「使った」の窓口。内線が2つあり、書庫係（UsageRepository）と、在庫を確かめる経理（StockService）につながっている。申込用紙と今の在庫を見せ、受け取った用紙は<code>@Valid</code>のチェックに加えて、在庫があるか・量がおかしくないかを経理に確かめてもらう。</dd>
+              <dt>StockController</dt>
+              <dd>会社の顔の窓口。在庫一覧を見せる（GET）。在庫の計算は経理（StockService）に直接頼む。</dd>
+            </dl>
+          </div>
         </li>
-      </ul>
 
-      <div class="text-version">
-        <span class="label">設計で決めたこと（テキスト版）</span>
-        <ul>
-          <li>品目は「買った回ごと」に別の記録。同じ品目＋同じ期限はまとめて表示</li>
-          <li>数量は「1個＝100」の整数で記録（半分使った、を小数なしで扱うため）</li>
-          <li>同じ品目名は同じ単位でしか登録できない</li>
-          <li>「記録の編集」画面で、買った・使った記録を日付順に1つの表で修正・削除</li>
-        </ul>
-      </div>
+        <!-- ④ 構成の見直し -->
+        <li class="is-portrait">
+          <a class="sketch-card" href="sketches/fridge-04-structure.png">
+            <img src="sketches/fridge-04-structure.png" alt="手描きの構成図。旧構成と新構成を上下に並べ、Controller・Service・Repositoryの役割分担の変化を示したもの" loading="lazy" width="584" height="678">
+            <span class="sketch-title">④ 構成の見直し（旧 → 新）</span>
+          </a>
+          <div class="sketch-text">
+            <p><b>旧</b>：Home・Purchase・Usage・Stock の4つの窓口があり、「買った」「使った」の窓口が、書庫係（Repository）に直接記録を頼んでいた。在庫の確認だけ、経理（StockService）に聞きに行っていた。</p>
+            <p><b>新</b>：「記録の編集」の窓口（Record）を足して5つにした。どの窓口も必ず経理部（PurchaseService・UsageService・StockService・RecordService）を通し、書庫係（PurchaseRepository・UsageRepository）に頼むのは経理部だけにした。「使った」を記録するときは、UsageServiceがStockServiceに在庫を確かめてから記録する。</p>
+            <p>窓口は「受け取って案内する」だけ、計算やチェックは経理部、保存は書庫係。役割を分けたことで、在庫の計算をあとから直すときも、経理部だけを見ればよくなった。</p>
+          </div>
+        </li>
+
+      </ul>
     </section>
 
     <!-- ===== 3. 実装 ===== -->
@@ -139,37 +189,39 @@
       <ul class="screen-grid">
         <li>
           <figure class="frame">
-            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080</span></div>
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>買った</span></div>
             <img src="screens/fridge-purchase.png" alt="「買った」画面。品目名・数量・単位・カテゴリ・保存方法・消費期限・購入日の入力欄" loading="lazy" width="1440" height="771">
-            <figcaption><b>買った</b>1回分ずつ記録。数量は 0.5 のような小数も入力できます。</figcaption>
+            <figcaption><b>買った</b>1回分ずつ記録する。数量は 0.5 のような小数も入力できる。</figcaption>
           </figure>
         </li>
         <li>
           <figure class="frame">
-            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080</span></div>
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>使った</span></div>
             <img src="screens/fridge-usage.png" alt="「使った」画面。在庫のある品目だけがプルダウンに残りの数つきで並ぶ" loading="lazy" width="1440" height="771">
-            <figcaption><b>使った</b>在庫のある品目だけを、残りの数つきで選べます。残りより多くは記録できません。</figcaption>
+            <figcaption><b>使った</b>在庫のある品目だけを、残りの数つきで選べる。残りより多くは記録できない。</figcaption>
           </figure>
         </li>
         <li class="is-wide">
           <figure class="frame">
-            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080</span></div>
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>記録の編集</span></div>
             <img src="screens/fridge-records.png" alt="「記録の編集」画面。買った・使った記録が日付順に1つの表に並ぶ" loading="lazy" width="1440" height="771">
-            <figcaption><b>記録の編集</b>買った（＋）と使った（−）を日付順に1つの表へ。入力ミスはここから修正・削除します。</figcaption>
+            <figcaption><b>記録の編集</b>買った（＋）と使った（−）を日付順に1つの表へ。入力ミスはここから修正・削除する。</figcaption>
           </figure>
         </li>
       </ul>
 
       <h3>しくみ</h3>
       <ul>
-        <li>Spring BootでController・Service・Repositoryに役割を分け、画面はThymeleafで表示</li>
-        <li>在庫の計算をControllerからServiceへ移し、役割ごとにServiceを分け直した（設計メモ②）</li>
+        <li>Spring BootでController・Service・Repositoryに役割を分け、画面はThymeleafで表示（設計メモ③④）</li>
+        <li>Spring Securityで、在庫確認は誰でも見られ、記録・編集はログインした管理者だけができるようにした</li>
+        <li>DBのパスワードなどはコードに書かず、環境変数で渡している</li>
+        <li>Dockerで動く形にまとめ、アプリはRender、DBはNeon（PostgreSQL）で公開した</li>
       </ul>
       <h3>途中で変えたこと</h3>
       <div class="issue">
-        <p><b>気づいたこと</b>PostgreSQLにつないでいるつもりが、実際はH2（開発用のDB）で動いていた</p>
-        <p><b>対応</b>PostgreSQL 18へ切り替え、H2の設定と依存関係を削除した（2026年11月13日）</p>
-        <p class="todo"><b>学んだこと</b>PostgreSQLのサーバー設定を行っていないことに気づきよく確認すべきと学びになった</p>
+        <p><b>気づいたこと</b>在庫管理アプリなのにデータベース設定を気にかけておらずH2（開発用の軽量テストDB）で動いていた</p>
+        <p><b>対応</b>実務寄りにするためPostgreSQL 18へ切り替え、H2の設定と依存関係を削除した</p>
+        <p class="todo"><b>学んだこと</b>設計段階でJavaの中身の役割は意識していたが外部データベースの連携などの意識が抜け落ちてしまっていた。視野を広く設計することが身についた</p>
       </div>
     </section>
 
@@ -182,7 +234,7 @@
           <h2>テスト ― 計算が正しいか確かめる <span class="status">これから</span></h2>
         </div>
       </div>
-      <p class="sub">実務で行う単体テスト・結合テストを、この作品で一通り経験する計画です。</p>
+      <p class="sub">実務で行う単体テスト・結合テストを、この作品で一通り経験する予定。</p>
       <dl class="kv">
         <dt>単体テスト</dt>
         <dd class="todo">[例：在庫計算のServiceをJUnitで確認。買った300・使った150 → 残り150 など、確かめるケースを3つ]</dd>
@@ -197,14 +249,13 @@
     <section>
       <h2>ふりかえり・次にやること</h2>
       <ul>
-        <li>誰でも起動して触れる公開デモにする</li>
-        <li class="todo">機能を追加するとメインの機能の形が崩れ追加しやすい構成を理解するのが難しかった</li>
+        <li class="todo">在庫管理は足し引きの総集だと思っていたが記録編集機能を追加した所で在庫結果がマイナスになってしまいデータベースの難しさを知りました。ゆくゆくは食材在庫でAIにレシピを提案させる機能を追加したいと思っている。</li>
       </ul>
     </section>
 
     <div class="actions">
-      <a class="btn btn-primary" href="https://github.com/lisa6w6asil/fridge-inventory">GitHubでコードを見る</a>
-      <a class="btn btn-outline" href="https://fridge-inventory-xu14.onrender.com">デモを触る</a>
+      <a class="btn btn-primary" href="https://fridge-inventory-xu14.onrender.com/" target="_blank" rel="noopener">デモを見る</a>
+      <a class="btn btn-outline" href="https://github.com/lisa6w6asil/fridge-inventory" target="_blank" rel="noopener">GitHubでコードを見る</a>
     </div>
 
   </main>
