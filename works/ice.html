@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ICE in WonderLand ｜ ポートフォリオ</title>
-  <meta name="description" content="社内ハッカソン「ICE」に参加して作った、Android向けのオムニバスゲーム。要件定義・設計（手描き）・実装・テストの記録。">
+  <meta name="description" content="社内ハッカソン「ICE」に一人で参加して作った、Android向けのオムニバスゲーム。設計・OP動画・5つのゲームの解説と、ブラウザで遊べる公開デモ。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Klee+One:wght@600&display=swap">
   <link rel="stylesheet" href="works.css">
+  <link rel="stylesheet" href="screens.css">
+  <!-- コードの色分け（highlight.js） -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
 </head>
 <body>
 
@@ -18,28 +21,29 @@
 
   <main class="work">
 
-    <!-- ===== 概要 ===== -->
+    <!-- ===== 概要（30秒で分かる部分） ===== -->
     <section>
       <div class="label">03 ・ 完成・ハッカソン作品</div>
       <h1 class="work-title">ICE in WonderLand</h1>
-      <div class="hero-media">
-        <!-- OP動画を載せるときは、この img を YouTube の iframe に置き換える -->
-        <img src="sketches/ice.png" alt="ICE in WonderLand のタイトル画面">
+      <div class="hero-media hero-media--full">
+        <img src="ice-img/ice-title.jpg" alt="ICE in WonderLand のタイトル画面"width="1008" height="720">
       </div>
-      <p class="lead">社内ハッカソン「ICE」に参加して作った、Android向けのオムニバスゲームです。5つのミニゲームを収録し、約1分のオープニング動画もゼロから制作しました。構想・作画・プログラミングまで個人制作です。</p>
+      <p class="lead">社内ハッカソン「ICE」に一人で参加して作った、Android向けのオムニバスゲーム。海・雪山・家・木・城の5つのステージにそれぞれ別のゲームを入れ、約1分のオープニング動画もゼロから作った。構想・作画・プログラミングまで個人制作。</p>
       <div class="summary">
         <dl class="facts">
           <div><dt>制作期間</dt><dd>2025年1月〜3月+2026年11月〜12月</dd></div>
-          <div><dt>体制</dt><dd>一人（構想・作画・実装）</dd></div>
+          <div><dt>体制</dt><dd>一人（構想・作画・動画・実装）</dd></div>
           <div><dt>発表</dt><dd>テスト走行＋社内作品発表会（15分）</dd></div>
         </dl>
         <ul class="chips">
-          <li>Java</li><li>Android Studio</li><li>figma</li><li>Fragment</li><li>Git / GitHub</li>
+          <li>Java</li><li>Android Studio</li><li>Fragment</li><li>Figma</li><li>Git / GitHub</li>
+          <li>JavaScript（Web版）</li>
+          <!-- AWSに公開したら足す：<li>AWS（S3 / CloudFront）</li> -->
         </ul>
       </div>
     </section>
 
-    <!-- ===== 工程ナビ ===== -->
+    <!-- ===== ページ内ナビ ===== -->
     <nav class="process-nav" aria-label="開発工程">
       <ol>
         <li><a href="#requirements">要件定義</a></li>
@@ -55,95 +59,308 @@
         <span class="phase-no">1</span>
         <div>
           <div class="phase-en">REQUIREMENTS</div>
-          <h2>要件定義 ― 何を作るか決める</h2>
+          <h2>要件定義 ― 何を作るか</h2>
         </div>
       </div>
       <dl class="kv">
         <dt>目的</dt>
-        <dd class="todo">社内のJava歴10年以上の先輩から教えてもらえる機会だったため参加しました。広告無しでお気に入りのゲームをずっと遊びたかったので自作しました。</dd>
+        <dd class="todo">社内のJava歴10年以上の先輩から教えてもらえる機会だったため参加を決意。広告無しでお気に入りのゲームをずっと遊びたかったので自作した。</dd>
         <dt>条件（制約）</dt>
         <dd>一人で約2.5か月(ベテランからのサポート有)／Android端末で動くこと／15分の発表に収まること</dd>
         <dt>必ず入れるもの</dt>
-        <dd>5つのミニゲーム、ステージ選択、オープニング動画、全クリア画面</dd>
+        <dd>5つのステージのゲーム、ステージ選択、オープニング動画、全クリア画面</dd>
         <dt>ルール</dt>
-        <dd>海ステージから始まり、残りのステージは好きな順に挑戦。城ステージは最後</dd>
+        <dd>海ステージから始まり、雪山・家・木・城のステージは好きな順に挑戦。</dd>
         <dt>今回は見送り</dt>
         <dd class="todo">音声演出・エンディング動画</dd>
       </dl>
     </section>
 
-    <!-- ===== 2. 設計（手描きメモ） ===== -->
+    <!-- ===== 1. 設計 ===== -->
     <section id="design" class="phase phase--design">
       <div class="phase-head">
         <span class="phase-no">2</span>
         <div>
           <div class="phase-en">DESIGN</div>
-          <h2>設計 ― 手描きで組み立てる</h2>
+          <h2>設計 ― 絵コンテと画面のしくみ</h2>
         </div>
       </div>
-      <p class="sub">iPadのフリーボードで描いた設計メモです。タップすると大きく表示し、指でなぞるとルーペで拡大できます（パソコンはマウスを乗せるだけ）。</p>
+      <p class="sub">FigmaとiPadで描いた設計メモ。図をタップすると大きく表示し、指でなぞるとルーペで拡大できる（パソコンはマウスを乗せるだけ）</p>
 
-      <!-- 画像を差し替えるときは href と src の両方を同じファイルにする -->
-      <ul class="sketch-grid">
+      <ul class="sketch-grid sketch-grid--stack">
+
+        <!-- Figmaの絵コンテ：Figmaから PNG で書き出して sketches/ に置く -->
         <li>
           <a class="sketch-card" href="sketches/ice-01-storyboard.png">
-            <img src="sketches/ice-01-storyboard.png" alt="手描きの絵コンテ。オープニング動画からステージ選択までをコマ割りで描いたもの" loading="lazy">
-            <span class="sketch-title">① 絵コンテ</span>
-            <span class="sketch-caption">オープニング動画からステージまでの流れを、コマ割りで描いたもの。</span>
+            <img src="sketches/ice-01-storyboard.png" alt="Figmaで作った絵コンテ。オープニングからステージ選択、各ステージ、全クリア画面までをコマ割りで並べたもの" loading="lazy">
+            <span class="sketch-title">① 絵コンテ（Figma）</span>
           </a>
+          <div class="sketch-text">
+            <p>ゲーム全体の流れを、Figmaでコマ割りにした。</p>
+            <ol>
+              <li>オープニング動画</li>
+              <li>海ステージ（最初に遊ぶ）</li>
+              <li>ステージ選択 ― 雪山・家・木・城の順に挑戦</li>
+              <li>全クリア画面</li>
+            </ol>
+            <h3 id="movie">オープニング動画 ― ゼロから作った約1分</h3>
+            <!-- YouTubeに限定公開でアップしたら、VIDEO_ID を動画のIDに置き換える
+                 （URLが https://youtu.be/abcd1234 なら abcd1234 の部分） -->
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                      title="ICE in WonderLand オープニング動画"
+                      loading="lazy"
+                      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen></iframe>
+            </div>
+            <p class="todo">[動画で伝えたかったこと・作り方（絵・音・編集）を2〜3文で]</p>
+          </div>
         </li>
-        <li>
-          <a class="sketch-card" href="sketches/ice-02-flow.png">
-            <img src="sketches/ice-02-flow.png" alt="手描きの画面遷移図。各ステージのつながりとクリア条件" loading="lazy">
-            <span class="sketch-title">② 画面遷移図</span>
-            <span class="sketch-caption">どの画面からどの画面へ進むか。クリア条件と、城ステージが最後になる理由。</span>
-          </a>
-        </li>
-        <li>
-          <a class="sketch-card" href="sketches/ice-03-fragment.png">
-            <img src="sketches/ice-03-fragment.png" alt="手描きの構成図。1つのActivityの上でステージごとのFragmentを入れ替えるしくみ" loading="lazy">
-            <span class="sketch-title">③ Fragment構成図</span>
-            <span class="sketch-caption">1つのActivityの上で、ステージごとのFragmentを入れ替えるしくみ。</span>
-          </a>
-        </li>
-      </ul>
 
-      <!-- 手書きが読めない人・スマホ向けに、同じ内容を文字でも置く -->
-      <div class="text-version">
-        <span class="label">画面の流れ（テキスト版）</span>
-        <ol>
-          <li>オープニング動画</li>
-          <li>海ステージ（キャッチボール）</li>
-          <li>ステージ選択 ― 残りのステージは好きな順に挑戦</li>
-          <li>城ステージ（ストップウォッチ）＝ 最終ステージ</li>
-          <li>全クリア画面</li>
-        </ol>
-        <p class="todo">[要確認：この順番は構想版。発表版で実際にどう動いたかに合わせて直す]</p>
-      </div>
+        <!-- Fragmentの手書きイメージ：GIF。重ければ MP4 にして <video autoplay loop muted playsinline> に替える -->
+        <li>
+          <figure class="anim-card">
+            <img src="sketches/ice-02-fragment.gif" alt="手書きのアニメーション。1枚の土台（Activity）の上で、ステージごとの画面（Fragment）が入れ替わる様子" loading="lazy">
+            <figcaption class="sketch-title">② Fragmentのしくみ（手書きアニメーション）</figcaption>
+          </figure>
+          <div class="sketch-text">
+            <p>画面の切り替えには、Javaの師匠の助言でFragmentを使った。土台になる画面（Activity）は1枚だけにして、その上に乗せる中身（Fragment）を、ステージごとに入れ替えるしくみ。</p>
+            <p>お芝居でたとえると、Activityは舞台、Fragmentは場面ごとの背景セット。舞台は建て替えずに、背景セットだけを差し替えるので、画面の切り替えが軽く、ステージごとにコードを分けて管理できる。</p>
+            <p class="code-lead"><b>このコードは</b>ステージの画面（Fragment）を入れ替えている。</p>
+            <figure class="code">
+          <figcaption class="code-head"><span>（ファイル名）.java</span></figcaption>
+          <pre><code class="language-java">// ここに「ステージの画面（Fragment）を入れ替えている部分」を貼る
+// 例：getSupportFragmentManager().beginTransaction()
+//         .replace(R.id.container, new SeaFragment())
+//         .commit();</code></pre>
+          <a class="code-link" href="https://github.com/lisa6w6asil" target="_blank" rel="noopener">GitHubで全体を見る →</a>
+        </figure>
+            <p class="todo">[1つのFragmentが何を受け持ち、クリアしたらどうやって次の画面へ進むかを1〜2文で]</p>
+          </div>
+        </li>
+
+      </ul>
     </section>
 
-    <!-- ===== 3. 実装 ===== -->
+    <!-- ===== 3. 実装（OP動画と5つのゲーム） ===== -->
     <section id="implementation" class="phase">
       <div class="phase-head">
         <span class="phase-no">3</span>
         <div>
           <div class="phase-en">IMPLEMENTATION</div>
-          <h2>実装 ― 設計をコードにする</h2>
+          <h2>実装 ― 5つのゲーム</h2>
         </div>
       </div>
-      <h3>しくみ</h3>
-      <ul>
-        <li>画面切り替えにFragmentを採用（Javaの師匠の助言）。ステージごとにFragmentを分けて管理</li>
-        <li class="todo">[1つのFragmentが何を担当し、どうやって次の画面へ渡すかを1行で]</li>
-      </ul>
-      <h3>苦労したこと</h3>
-      <ul>
-        <li class="todo">[実装でいちばん詰まったところと、どう抜けたか]</li>
-      </ul>
+
+      <h3 id="games">5つのゲーム ― コードで見る</h3>
+      <!-- ゲーム画面の画像は works/ice-img/ に ice-sea.png / ice-snow.png / ice-house.png / ice-tree.png / ice-castle.png の名前で置く -->
+      <p class="sub">それぞれ「何をするコードか」→「実際のコード」→「ここがポイント」の順に書いた。コードは大事な所だけを切り出している。雪山と家の2つは、ブラウザで遊べるWeb版も作った。</p>
+
+      <ol class="game-list">
+
+        <!-- ===== GAME 0 海 ===== -->
+        <li class="game">
+          <div class="game-top">
+            <div class="game-media"><img src="ice-img/ice-sea.png" alt="海ステージ（キャッチボール）のゲーム画面" loading="lazy"></div>
+            <div class="game-body">
+              <div class="game-no">GAME 0 ・ 海</div>
+              <h3>キャッチボール</h3>
+              <p class="todo">[どんなゲームか・どうなったらクリアか ― 1〜2文]</p>
+              <p class="credit">元にしたコード：Code for Fun「<a href="https://codeforfun.jp/android-studio-catch-the-ball-5/" target="_blank" rel="noopener">Android Studio ゲームアプリ開発入門（Catch the Ball）</a>」の連載</p>
+            </div>
+          </div>
+          <div class="game-code">
+            <p class="code-lead"><b>このコードは</b>リトライしたときにアプリが落ちないよう、りさが自分で手を入れた所。</p>
+            <figure class="code">
+          <figcaption class="code-head"><span>（ファイル名）.java</span><span class="code-note">りさが直した所</span></figcaption>
+          <pre><code class="language-java">// ここに「リトライで落ちないように、何が起きてもクリアにした部分」を貼る
+// （りさが自分で直した所。元のコードとの違いが分かる数行だけ）</code></pre>
+          <a class="code-link" href="https://github.com/lisa6w6asil" target="_blank" rel="noopener">GitHubで全体を見る →</a>
+        </figure>
+            <ul class="points">
+              <li class="todo">[元のコードのままだと、なぜ落ちたのか]</li>
+              <li class="todo">[発表を止めないために、どう変えたか]</li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- ===== GAME 1 雪山 ===== -->
+        <li class="game">
+          <div class="game-top">
+            <div class="game-media"><img src="ice-img/ice-snow.png" alt="雪山ステージ（ブロック押しパズル）のゲーム画面" loading="lazy"></div>
+            <div class="game-body">
+              <div class="game-no">GAME 1 ・ 雪山</div>
+              <h3>ブロック押しパズル → 氷すべりパズル（Web版）</h3>
+              <p class="todo">[Android版：どんなゲームか・どうなったらクリアか ― 1〜2文]</p>
+              <p>Web版は、主人公自身も氷の上を滑る「氷すべりパズル」に作り直した。氷ブロックを一番下のゴールに入れたらクリア。</p>
+              <a class="btn btn-primary game-demo" href="#" target="_blank" rel="noopener">ブラウザで遊ぶ <span class="todo">[公開URL]</span></a>
+            </div>
+          </div>
+          <div class="game-code">
+            <p class="code-lead"><b>このコードは</b>主人公が「どこまで滑って止まるか」を決めている。</p>
+            <figure class="code">
+          <figcaption class="code-head"><span>snow.js（Web版）</span></figcaption>
+          <pre><code class="language-javascript">// 主人公が滑って止まる位置（岩・壁・ゴール・氷ブロックの手前、または雪のマスの上）
+function slidePlayer(grid, px, py, d, bx, by){
+  let x = px, y = py;
+  while (true){
+    const tx = x + DIRS[d][0], ty = y + DIRS[d][1];
+    if (!inside(tx, ty)) break;
+    const c = grid[ty][tx];
+    if (c === WALL || c === GOAL || (tx === bx &amp;&amp; ty === by)) break;
+    x = tx; y = ty;
+    if (c === SNOW) break;
+  }
+  return { x, y };
+}</code></pre>
+        </figure>
+            <ul class="points">
+              <li><code>while (true)</code> で1マスずつ進み、止まる条件に当たったら <code>break</code> で抜ける</li>
+              <li>止まる条件は「岩・壁・ゴール・氷ブロックにぶつかる手前」と「雪のマスに乗ったとき」。雪のマスだけは、乗ってから止まるので <code>break</code> の位置が違う</li>
+            </ul>
+            <p class="code-lead"><b>このコードは</b>ランダムに作った盤面のうち、「ちゃんと解けるもの」だけを出している。</p>
+            <figure class="code">
+          <figcaption class="code-head"><span>snow.js（Web版）</span></figcaption>
+          <pre><code class="language-javascript">// ランダムに作った盤面を、解けるかどうかふるいにかける
+const MAX_TRIES = 5000;
+function makeBoard(minKicks){
+  for (let tries = 1; tries &lt;= MAX_TRIES; tries++){
+    const b = generate();          // ランダムに盤面を作る
+    const k = solve(b);            // 最短で何回蹴れば解けるか（解けなければ -1）
+    if (k &gt;= minKicks) return { board: b, best: k, tries, fallback: false };
+  }
+  // 5000回作っても合格が出なければ、用意しておいた盤面を出す（保険）
+  const b = parseMap(FALLBACK_MAP);
+  return { board: b, best: solve(b), tries: MAX_TRIES, fallback: true };
+}</code></pre>
+        </figure>
+            <ul class="points">
+              <li>ランダムに作るだけだと、解けない盤面が出てしまう。そこで、作るたびに <code>solve()</code> で最短の手数を調べ、合格したものだけを出す</li>
+              <li>5000回作っても合格が出ないときのために、手で作った盤面を「保険」として用意している。どんな時でも、必ず遊べる盤面が出る</li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- ===== GAME 2 家 ===== -->
+        <li class="game">
+          <div class="game-top">
+            <div class="game-media"><img src="ice-img/ice-house.png" alt="家ステージ（15パズル）のゲーム画面" loading="lazy"></div>
+            <div class="game-body">
+              <div class="game-no">GAME 2 ・ 家</div>
+              <h3>15パズル</h3>
+              <p>1〜15の数字のタイルを、空いている1マスを使って動かし、順番どおりに並べたらクリア。</p>
+              <p>Web版は、Android版（Java）と同じ考え方・同じ関数名で作り直した。</p>
+              <a class="btn btn-primary game-demo" href="#" target="_blank" rel="noopener">ブラウザで遊ぶ <span class="todo">[公開URL]</span></a>
+            </div>
+          </div>
+          <div class="game-code">
+            <p class="code-lead"><b>このコードは</b>タップされたタイルを、空いているマスと入れ替えている。</p>
+            <figure class="code">
+          <figcaption class="code-head"><span>puzzle15.js（Web版）</span></figcaption>
+          <pre><code class="language-javascript">// Java版の moveTile()：空いているマスの隣だけ動かせる
+function moveTile(index) {
+  if (locked) return;
+  const empty = findEmptyTile();
+  if (!isAdjacent(index, empty)) return;
+  [order[index], order[empty]] = [order[empty], order[index]]; // Collections.swap と同じ
+  moves++;
+  updateGrid();
+  if (checkGoal()) showGameOverDialog();
+}</code></pre>
+        </figure>
+            <ul class="points">
+              <li>盤面は「位置 → そこにあるタイルの番号」の配列 <code>order</code> で持っている。Android版の <code>buttonOrder</code>（<code>ArrayList&lt;Integer&gt;</code>）と同じ形</li>
+              <li>動かすたびに <code>checkGoal()</code> で「全部が順番どおりか」を確かめ、そろったらクリアの画面を出す</li>
+            </ul>
+            <p class="code-lead"><b>このコードは</b>パズルを混ぜている。Android版の弱点を直した所。</p>
+            <figure class="code">
+          <figcaption class="code-head"><span>puzzle15.js（Web版）</span><span class="code-note">Android版から直した所</span></figcaption>
+          <pre><code class="language-javascript">// Java版は Collections.shuffle で完全にランダムに並べていたが、
+// 15パズルには「絶対に解けない並び」が半分ある。
+// そこで、完成形から「本当に動かせる手」をランダムに200回くり返して混ぜる。
+function shuffleTiles() {
+  order = [...Array(16).keys()];
+  let empty = EMPTY;
+  let previous = -1;
+  for (let i = 0; i &lt; 200; i++) {
+    const neighbors = [];
+    for (let p = 0; p &lt; 16; p++) {
+      if (p !== previous &amp;&amp; isAdjacent(p, empty)) neighbors.push(p);
+    }
+    const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+    [order[pick], order[empty]] = [order[empty], order[pick]];
+    previous = empty;
+    empty = pick;
+  }
+  if (checkGoal()) return shuffleTiles(); // 偶然そろってしまったらやり直し
+  ...
+}</code></pre>
+        </figure>
+            <ul class="points">
+              <li>Android版は <code>Collections.shuffle</code> で完全にランダムに並べていた。でも15パズルは、ランダムに並べると<b>半分の確率で絶対に解けない</b>並びになる</li>
+              <li>Web版では、完成した状態から「本当に動かせる手」を200回ランダムに打って混ぜた。こうすると、どう混ざっても必ず解ける</li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- ===== GAME 3 木 ===== -->
+        <li class="game">
+          <div class="game-top">
+            <div class="game-media"><img src="ice-img/ice-tree.png" alt="木ステージ（クイズ）のゲーム画面" loading="lazy"></div>
+            <div class="game-body">
+              <div class="game-no">GAME 3 ・ 木</div>
+              <h3>クイズ</h3>
+              <p class="todo">[どんなクイズか（何問・どんな内容）・どうなったらクリアか ― 1〜2文]</p>
+            </div>
+          </div>
+          <div class="game-code">
+            <p class="code-lead"><b>このコードは</b>選んだ答えが合っているかを判定している。</p>
+            <figure class="code">
+          <figcaption class="code-head"><span>（ファイル名）.java</span></figcaption>
+          <pre><code class="language-java">// ここに「答えが合っているか判定している部分」を貼る
+// （ボタンを押したときに、正解と比べている数行）</code></pre>
+          <a class="code-link" href="https://github.com/lisa6w6asil" target="_blank" rel="noopener">GitHubで全体を見る →</a>
+        </figure>
+            <ul class="points">
+              <li class="todo">[問題と答えをどう持っているか]</li>
+              <li class="todo">[正解・不正解のあと、どうなるか]</li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- ===== GAME 4 城 ===== -->
+        <li class="game">
+          <div class="game-top">
+            <div class="game-media"><img src="ice-img/ice-castle.png" alt="城ステージ（ストップウォッチ）のゲーム画面" loading="lazy"></div>
+            <div class="game-body">
+              <div class="game-no">GAME 4 ・ 城（最終ステージ）</div>
+              <h3>ストップウォッチ</h3>
+              <p class="todo">[どんなゲームか（例：何秒ぴったりで止める）・どうなったらクリアか ― 1〜2文]</p>
+              <p>雪山・家・木の3つをクリアしたあとに挑戦する、物語のしめくくり。</p>
+            </div>
+          </div>
+          <div class="game-code">
+            <p class="code-lead"><b>このコードは</b>ストップウォッチを止めた時間で、クリアかどうか決めている。</p>
+            <figure class="code">
+          <figcaption class="code-head"><span>（ファイル名）.java</span></figcaption>
+          <pre><code class="language-java">// ここに「ストップウォッチを止めたときに、クリアかどうか決めている部分」を貼る
+// （時間を測る所と、判定する所）</code></pre>
+          <a class="code-link" href="https://github.com/lisa6w6asil" target="_blank" rel="noopener">GitHubで全体を見る →</a>
+        </figure>
+            <ul class="points">
+              <li class="todo">[時間をどうやって測っているか]</li>
+              <li class="todo">[何秒ならクリアにしたか、その理由]</li>
+            </ul>
+          </div>
+        </li>
+
+      </ol>
+
       <h3>外部のコード・ツール</h3>
       <ul>
-        <li>海ステージ（キャッチボール）は、ゲーム制作練習用に公開されていたコードをもとにしています <span class="todo">[出典URL]</span></li>
-        <li>制作中はChatGPTを補助として使いました</li>
+        <li>海ステージは、Code for Funの「Catch the Ball」連載のコードをもとにした</li>
+        <li>制作中は、ChatGPTを調べものやエラーの相談に使った(2025年冬)その後Claudeを用いて修正(2026年冬)</li>
+        <li class="todo">[Web版（雪山・家）をClaudeと一緒に作ったことと、どこを自分で考えたかを書く]</li>
       </ul>
     </section>
 
@@ -156,36 +373,50 @@
           <h2>テスト ― 発表で止まらないか確かめる</h2>
         </div>
       </div>
+
+      <h3>Android版（発表前のテスト走行）</h3>
       <dl class="kv">
         <dt>方法</dt>
-        <dd>発表前のテスト走行で、通しプレイを手動で確認</dd>
-        <dt>見る点</dt>
-        <dd class="todo">[通しで確認した観点：全ステージ遷移、クリア判定、動画再生 など実際に見たもの]</dd>
+        <dd>発表前のテスト走行で、オープニングから全クリア画面まで、通しで手動プレイして確認</dd>
+        <dt>見た点</dt>
+        <dd class="todo">[実際に確かめたこと：全ステージの画面遷移、クリア判定、動画の再生、城が最後になるか など]</dd>
       </dl>
       <div class="issue">
         <p><b>見つけた問題</b>海ステージでリトライすると、アプリが落ちることがあった</p>
         <p><b>その場の対応</b>発表を止めないため、何が起きてもクリアになるよう変更した（暫定対応）</p>
         <p class="todo"><b>本来の直し方</b>[原因の見当と、時間があればどう直すか]</p>
       </div>
+
+      <h3>Web版（雪山・家）</h3>
+      <dl class="kv">
+        <dt>自動チェック</dt>
+        <dd>雪山の氷すべりパズルは、ランダムに作った盤面が本当に解けるかを、出す前にプログラムで確かめている</dd>
+        <dt>手動確認</dt>
+        <dd class="todo">[パソコンとスマホ（Safari / Chrome）で、操作・表示・音が問題ないか確かめた結果]</dd>
+      </dl>
     </section>
 
     <!-- ===== ふりかえり ===== -->
-    <section>
+    <section id="review">
       <h2>ふりかえり・次にやること</h2>
       <ul>
         <li class="todo">[発表で落ちかけた経験から学んだこと]</li>
-        <li>雪山ステージを、主人公も滑る氷すべりパズルとしてWeb版で作り直し中</li>
-        <li>15パズル（家）と雪山パズルを、Web版の構造に合わせてAndroid版でも作り直す予定</li>
+        <li class="todo">[一人で全部作ってみて分かったこと]</li>
+        <li>3つクリアする前に城をタップすると、女王が「まだ会う資格はない」と出る演出を足したい</li>
+        <li>15パズルと雪山パズルを、Web版の作りに合わせてAndroid版でも作り直す</li>
       </ul>
     </section>
 
     <div class="actions">
-      <a class="btn btn-primary" href="https://github.com/lisa6w6asil">GitHubでコードを見る</a>
-      <a class="btn btn-outline" href="#">OP動画を見る <span class="todo">[YouTube限定公開URL]</span></a>
+      <a class="btn btn-primary" href="https://github.com/lisa6w6asil" target="_blank" rel="noopener">GitHubでコードを見る</a>
     </div>
+
+    <a class="back-link back-link--bottom" href="../index.html#projects">← 作品一覧へ戻る</a>
 
   </main>
 
   <script src="sketch-viewer.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>if (window.hljs) hljs.highlightAll();</script>
 </body>
 </html>

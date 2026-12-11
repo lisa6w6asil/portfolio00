@@ -28,10 +28,10 @@
       <div class="hero-stage">
         <figure class="frame">
           <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>fridge-inventory-xu14.onrender.com</span></div>
-          <img src="screens/fridge-stock.png" alt="パソコンで見た在庫確認画面。左にメニュー、右に冷蔵・冷凍ごとの在庫カード" width="1440" height="771">
+          <img src="fridge-img/fridge-stock.png" alt="パソコンで見た在庫確認画面。左にメニュー、右に冷蔵・冷凍ごとの在庫カード" width="1440" height="771">
         </figure>
         <figure class="phone">
-          <img src="screens/fridge-stock-mobile.png" alt="スマホで見た在庫確認画面。メニューが上に並び、在庫カードが縦に並ぶ" width="480" height="848">
+          <img src="fridge-img/fridge-stock-mobile.png" alt="スマホで見た在庫確認画面。メニューが上に並び、在庫カードが縦に並ぶ" width="480" height="848">
         </figure>
       </div>
 
@@ -98,8 +98,8 @@
 
         <!-- ① 画面遷移 -->
         <li>
-          <a class="sketch-card" href="sketches/fridge-01-flow.png">
-            <img src="sketches/fridge-01-flow.png" alt="手描きの画面遷移図。ホームから「買った」「使った」の入力画面へ進み、在庫確認画面に戻る流れ" loading="lazy" width="814" height="352">
+          <a class="sketch-card" href="fridge-img/fridge-01-flow.png">
+            <img src="fridge-img/fridge-01-flow.png" alt="手描きの画面遷移図。ホームから「買った」「使った」の入力画面へ進み、在庫確認画面に戻る流れ" loading="lazy" width="814" height="352">
             <span class="sketch-title">① 画面遷移（最初のたたき台）</span>
           </a>
           <div class="sketch-text">
@@ -116,8 +116,8 @@
 
         <!-- ② mainを会社で例える -->
         <li>
-          <a class="sketch-card" href="sketches/fridge-02-company.png">
-            <img src="sketches/fridge-02-company.png" alt="手描きのメモ。Spring Bootのフォルダ構成を、会社の部署や役職にたとえて説明したもの" loading="lazy" width="814" height="300">
+          <a class="sketch-card" href="fridge-img/fridge-02-company.png">
+            <img src="fridge-img/fridge-02-company.png" alt="手描きのメモ。Spring Bootのフォルダ構成を、会社の部署や役職にたとえて説明したもの" loading="lazy" width="814" height="300">
             <span class="sketch-title">② フォルダ構成を「会社」にたとえる</span>
           </a>
           <div class="sketch-text">
@@ -140,8 +140,8 @@
 
         <!-- ③ コントローラー説明 -->
         <li>
-          <a class="sketch-card" href="sketches/fridge-03-controller.png">
-            <img src="sketches/fridge-03-controller.png" alt="手描きのメモ。Home・Purchase・Usage・Stockの4つのControllerを、お店の窓口係にたとえて役割を説明したもの" loading="lazy" width="816" height="303">
+          <a class="sketch-card" href="fridge-img/fridge-03-controller.png">
+            <img src="fridge-img/fridge-03-controller.png" alt="手描きのメモ。Home・Purchase・Usage・Stockの4つのControllerを、お店の窓口係にたとえて役割を説明したもの" loading="lazy" width="816" height="303">
             <span class="sketch-title">③ Controllerは4つの窓口</span>
           </a>
           <div class="sketch-text">
@@ -161,8 +161,8 @@
 
         <!-- ④ 構成の見直し -->
         <li class="is-portrait">
-          <a class="sketch-card" href="sketches/fridge-04-structure.png">
-            <img src="sketches/fridge-04-structure.png" alt="手描きの構成図。旧構成と新構成を上下に並べ、Controller・Service・Repositoryの役割分担の変化を示したもの" loading="lazy" width="584" height="678">
+          <a class="sketch-card" href="fridge-img/fridge-04-structure.png">
+            <img src="fridge-img/fridge-04-structure.png" alt="手描きの構成図。旧構成と新構成を上下に並べ、Controller・Service・Repositoryの役割分担の変化を示したもの" loading="lazy" width="584" height="678">
             <span class="sketch-title">④ 構成の見直し（旧 → 新）</span>
           </a>
           <div class="sketch-text">
@@ -190,21 +190,21 @@
         <li>
           <figure class="frame">
             <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>買った</span></div>
-            <img src="screens/fridge-purchase.png" alt="「買った」画面。品目名・数量・単位・カテゴリ・保存方法・消費期限・購入日の入力欄" loading="lazy" width="1440" height="771">
+            <img src="fridge-img/fridge-purchase.png" alt="「買った」画面。品目名・数量・単位・カテゴリ・保存方法・消費期限・購入日の入力欄" loading="lazy" width="1440" height="771">
             <figcaption><b>買った</b>1回分ずつ記録する。数量は 0.5 のような小数も入力できる。</figcaption>
           </figure>
         </li>
         <li>
           <figure class="frame">
             <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>使った</span></div>
-            <img src="screens/fridge-usage.png" alt="「使った」画面。在庫のある品目だけがプルダウンに残りの数つきで並ぶ" loading="lazy" width="1440" height="771">
+            <img src="fridge-img/fridge-usage.png" alt="「使った」画面。在庫のある品目だけがプルダウンに残りの数つきで並ぶ" loading="lazy" width="1440" height="771">
             <figcaption><b>使った</b>在庫のある品目だけを、残りの数つきで選べる。残りより多くは記録できない。</figcaption>
           </figure>
         </li>
         <li class="is-wide">
           <figure class="frame">
             <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>記録の編集</span></div>
-            <img src="screens/fridge-records.png" alt="「記録の編集」画面。買った・使った記録が日付順に1つの表に並ぶ" loading="lazy" width="1440" height="771">
+            <img src="fridge-img/fridge-records.png" alt="「記録の編集」画面。買った・使った記録が日付順に1つの表に並ぶ" loading="lazy" width="1440" height="771">
             <figcaption><b>記録の編集</b>買った（＋）と使った（−）を日付順に1つの表へ。入力ミスはここから修正・削除する。</figcaption>
           </figure>
         </li>

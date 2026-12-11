@@ -188,4 +188,198 @@
   .analogy { grid-template-columns: 1fr; gap: 2px; }
   .analogy dd { margin-bottom: 8px; }
 }
+
+/* =========================================================
+   ここから下は ice.html でも使う部品
+   ========================================================= */
+
+/* ページ最下部の「← 作品一覧へ戻る」 */
 .back-link--bottom { margin-top: -36px; }
+
+/* 手書きアニメーション（GIF / 動画）のカード */
+.anim-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.anim-card img,
+.anim-card video {
+  width: 100%;
+  background: #FDFCFA;
+  border: 2px dashed var(--accent-soft);
+  border-radius: 10px;
+}
+
+/* YouTube の埋め込み（16:9 に保つ） */
+.video-frame {
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1E1C28;
+}
+.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* 5つのゲームの一覧 */
+.game-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.work .game-list { padding-left: 0; }
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.game-media {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #E6E8F6;
+  aspect-ratio: 9 / 16;      /* スマホの縦画面のプレイ動画を想定 */
+  max-height: 420px;
+  justify-self: center;
+  width: 100%;
+  max-width: 240px;
+}
+.game-media video,
+.game-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.game-media-empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #3E4478;
+}
+.game-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.game-no { font-size: 12px; letter-spacing: 0.12em; font-weight: 700; color: var(--muted); }
+.game h3 { margin: 0; font-size: 19px; line-height: 1.4; }
+.game .kv { grid-template-columns: 7.5em 1fr; font-size: 14px; }
+.game-demo { align-self: flex-start; margin-top: 4px; }
+@media (max-width: 640px) {
+  .game { grid-template-columns: 1fr; }
+  .game .kv { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ---------- ゲーム1つ分：上に「動画＋説明」、下に「コード解説」 ---------- */
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.game-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+}
+.game-code {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.credit { font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) {
+  .game-top { grid-template-columns: 1fr; }
+}
+
+/* ---------- コードの見せ方 ---------- */
+.code-lead { font-size: 15px; }
+.code-lead b {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--chip);
+  font-size: 12px;
+  color: var(--ink-sub);
+}
+.code {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FAFAF7;
+}
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #F2EEE7;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+.code-note {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #F6E3EA;
+  color: #7A3E55;
+  white-space: nowrap;
+}
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;              /* スマホでは横にスクロール */
+  -webkit-overflow-scrolling: touch;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+.code pre code.hljs { padding: 0; background: transparent; }
+.code-link {
+  display: block;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  text-decoration: none;
+  text-align: right;
+}
+
+/* 「ここがポイント」 */
+.points {
+  margin: 0;
+  padding: 12px 16px 12px 2em !important;
+  background: var(--surface);
+  border-left: 3px solid var(--accent-soft);
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.points code,
+.game-code p code {
+  font-size: 0.9em;
+  background: var(--chip);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* 長いコード行で、ページ全体が横に広がらないようにする */
+.game, .game-code, .code, .sketch-text { min-width: 0; max-width: 100%; }
+.sketch-grid--stack { grid-template-columns: minmax(0, 1fr); }
+.sketch-grid--stack > li { min-width: 0; }
+
+.hero-media--full { aspect-ratio: auto; }
+.hero-media--full img { height: auto; object-fit: initial; }
