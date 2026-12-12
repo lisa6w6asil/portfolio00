@@ -193,7 +193,6 @@ callback.onGameResult(selectAnswer.equals(quizAnswer));</code></pre>
       </div>
 
       <h3 id="games">5つのゲーム ― コードで見る</h3>
-      <!-- ゲーム画面の画像は works/ice-img/ に ice-sea.png / ice-snow.png / ice-house.png / ice-tree.png / ice-castle.png の名前で置く -->
       <p class="sub">それぞれ「何をするコードか」→「実際のコード」→「ここがポイント」の順に書いた。コードは大事な所だけを切り出している。雪山と家の2つは、ブラウザで遊べるWeb版も作った。</p>
 
       <ol class="game-list">
@@ -201,7 +200,7 @@ callback.onGameResult(selectAnswer.equals(quizAnswer));</code></pre>
         <!-- ===== GAME 0 海 ===== -->
         <li class="game">
           <div class="game-top">
-            <div class="game-media"><img src="ice-img/ice-sea.png" alt="海ステージ（キャッチボール）のゲーム画面" loading="lazy"></div>
+            <div class="game-media"><img src="ice-img/ice-sea.gif" alt="海ステージ（キャッチボール）のゲーム画面" loading="lazy"></div>
             <div class="game-body">
               <div class="game-no">GAME 0 ・ 海</div>
               <h3>キャッチボール</h3>
@@ -210,9 +209,9 @@ callback.onGameResult(selectAnswer.equals(quizAnswer));</code></pre>
             </div>
           </div>
           <div class="game-code">
-            <p class="code-lead"><b>このコードは</b>勝ち負けを決めて、MainActivityに1回だけ報告している所。元のコードにはない、りさが自分で書いた部分。</p>
+            <p class="code-lead"><b>このコードは</b>勝ち負けを決めて、MainActivityに1回だけ報告している所。元のコードにはない、自分で書いた部分。</p>
             <figure class="code">
-          <figcaption class="code-head"><span>CatchBallFragment.java</span><span class="code-note">りさが書いた所</span></figcaption>
+          <figcaption class="code-head"><span>CatchBallFragment.java</span><span class="code-note">書いた所</span></figcaption>
           <pre><code class="language-java">// 当たり判定：どれかに当たったら負け
 if (hitCheck(orangeX, orangeY, orange)) {
     moveResult(false);
@@ -256,7 +255,7 @@ private void moveResult(boolean isClear) {
         <!-- ===== GAME 1 雪山 ===== -->
         <li class="game">
           <div class="game-top">
-            <div class="game-media"><img src="ice-img/ice-snow.png" alt="雪山ステージ（ブロック押しパズル）のゲーム画面" loading="lazy"></div>
+            <div class="game-media"><img src="ice-img/ice-snow.gif" alt="雪山ステージ（ブロック押しパズル）のゲーム画面" loading="lazy"></div>
             <div class="game-body">
               <div class="game-no">GAME 1 ・ 雪山</div>
               <h3>ブロック押しパズル → 氷すべりパズル（Web版）</h3>
@@ -315,7 +314,7 @@ function makeBoard(minKicks){
         <!-- ===== GAME 2 家 ===== -->
         <li class="game">
           <div class="game-top">
-            <div class="game-media"><img src="ice-img/ice-house.png" alt="家ステージ（15パズル）のゲーム画面" loading="lazy"></div>
+            <div class="game-media"><img src="ice-img/ice-house.gif" alt="家ステージ（15パズル）のゲーム画面" loading="lazy"></div>
             <div class="game-body">
               <div class="game-no">GAME 2 ・ 家</div>
               <h3>15パズル</h3>
@@ -379,7 +378,7 @@ function shuffleTiles() {
         <!-- ===== GAME 3 木 ===== -->
         <li class="game">
           <div class="game-top">
-            <div class="game-media"><img src="ice-img/ice-tree.png" alt="木ステージ（クイズ）のゲーム画面" loading="lazy"></div>
+            <div class="game-media"><img src="ice-img/ice-tree.gif" alt="木ステージ（クイズ）のゲーム画面" loading="lazy"></div>
             <div class="game-body">
               <div class="game-no">GAME 3 ・ 木</div>
               <h3>クイズ</h3>
@@ -429,7 +428,7 @@ private void checkAnswer(String selectAnswer) {
         <!-- ===== GAME 4 城 ===== -->
         <li class="game">
           <div class="game-top">
-            <div class="game-media"><img src="ice-img/ice-castle.png" alt="城ステージ（ストップウォッチ）のゲーム画面" loading="lazy"></div>
+            <div class="game-media"><img src="ice-img/ice-castle.gif" alt="城ステージ（ストップウォッチ）のゲーム画面" loading="lazy"></div>
             <div class="game-body">
               <div class="game-no">GAME 4 ・ 城（最終ステージ）</div>
               <h3>ストップウォッチ</h3>
