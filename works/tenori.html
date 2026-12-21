@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ネットショップ「tenori」 ｜ KRのポートフォリオ</title>
+  <meta name="description" content="フレームワークを使わないPHPで作った小さなネットショップ。Claude CodeでAI駆動開発を行い、10の工程を人間が確認・承認しながら進めた記録。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Klee+One:wght@600&display=swap">
+  <link rel="stylesheet" href="works.css">
+  <link rel="stylesheet" href="screens.css">
+  <!-- コードの色分け（highlight.js） -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+</head>
+<body>
+
+  <header class="work-header">
+    <a class="back-link" href="../index.html#projects">← 作品一覧へ戻る</a>
+  </header>
+
+  <main class="work">
+
+    <!-- ===== 概要（30秒で分かる部分） ===== -->
+    <section>
+      <div class="label">03 ・ 第1弾 完成</div>
+      <h1 class="work-title">ネットショップ「tenori」</h1>
+
+      <!-- スクリーンショットを tenori-img フォルダーに入れたら、下の div を差し替える:
+      <div class="hero-stage">
+        <figure class="frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8000</span></div>
+          <img src="tenori-img/tenori-list.png" alt="商品一覧画面。生成りの背景に手づくり雑貨の商品カードが並ぶ" width="1440" height="900">
+        </figure>
+        <figure class="phone">
+          <img src="tenori-img/tenori-list-mobile.png" alt="スマホで見た商品一覧画面。商品カードが2列で並ぶ" width="480" height="848">
+        </figure>
+      </div>
+      -->
+      <div class="hero-media">
+        <div class="game-media-empty">スクリーンショット準備中</div>
+      </div>
+
+      <p class="lead">手づくり雑貨を扱う架空のネットショップ。商品一覧・カート・注文と、ログインして商品や在庫を管理できる画面を持つ。フレームワークを使わずにPHPで書き、セキュリティ対策を「どこで・何を・なぜ守っているか」説明できることを目標にした。</p>
+      <div class="summary">
+        <dl class="facts">
+          <div><dt>制作期間</dt><dd>2026年12月</dd></div>
+          <div><dt>体制</dt><dd>一人 ＋ AI（Claude Code）。要件定義・承認・確認は自分</dd></div>
+          <div><dt>状態</dt><dd>公開中(注文完了画面まで誰でも見られる。在庫編集は管理者のみ)</dd></div>
+        </dl>
+        <ul class="chips">
+          <li>PHP 8.3</li><li>PostgreSQL 16</li><li>Ubuntu 24.04</li><li>Claude Code</li><li>Git</li><li>bash ＋ curl（テスト）</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 工程ナビ ===== -->
+    <nav class="process-nav" aria-label="開発工程">
+      <ol>
+        <li><a href="#requirements">要件定義</a></li>
+        <li><a href="#design" class="is-design">設計</a></li>
+        <li><a href="#implementation">実装</a></li>
+        <li><a href="#testing">テスト</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===== 1. 要件定義 ===== -->
+    <section id="requirements" class="phase">
+      <div class="phase-head">
+        <span class="phase-no">1</span>
+        <div>
+          <div class="phase-en">REQUIREMENTS</div>
+          <h2>要件定義 ― 何を作り、AIとどう進めるか</h2>
+        </div>
+      </div>
+      <dl class="kv">
+        <dt>目的</dt>
+        <dd>AIにコードを書かせても、中身を理解して承認できる開発の進め方を身につける。題材には、セキュリティの論点が多いネットショップを選んだ</dd>
+        <dt>必ず入れるもの</dt>
+        <dd>商品一覧／カート（入れる・数量変更・削除）／模擬注文（在庫を減らす）／管理者ログイン／管理画面（商品の登録・在庫数の変更）</dd>
+        <dt>守ること</dt>
+        <dd>SQLインジェクション・XSS・CSRF・パスワードの保存・セッションの乗っ取り・二重注文・在庫のマイナス</dd>
+        <dt>あえて入れないもの</dt>
+        <dd>本物の決済、会員登録。「守るべきところを理解する」ことに絞った</dd>
+        <dt>AIとの約束</dt>
+        <dd>1回に1工程だけ進める。必ず先に計画を出し、私が承認してから作る。パスワードの入った設定ファイルは、AIが読めないよう設定で禁止した</dd>
+      </dl>
+    </section>
+
+    <!-- ===== 2. 設計（手描きメモ） ===== -->
+    <section id="design" class="phase phase--design">
+      <div class="phase-head">
+        <span class="phase-no">2</span>
+        <div>
+          <div class="phase-en">DESIGN</div>
+          <h2>設計 ― 手描きで組み立てる <span class="status">これから</span></h2>
+        </div>
+      </div>
+      <p class="sub todo">生成AIで、画面の流れ・テーブル・注文のしくみを描く予定。</p>
+      <!-- メモができたら、fridge.html と同じ形でここに入れる:
+      <ul class="sketch-grid sketch-grid--stack">
+        <li>
+          <a class="sketch-card" href="tenori-img/tenori-01-flow.png">
+            <img src="tenori-img/tenori-01-flow.png" alt="画面遷移図" loading="lazy" width="814" height="352">
+            <span class="sketch-title">① 画面の流れ</span>
+          </a>
+          <div class="sketch-text"><p>説明</p></div>
+        </li>
+      </ul>
+      -->
+      <dl class="kv">
+        <dt>テーブル</dt>
+        <dd>商品・注文・注文の明細・管理者の4つ。注文の明細には「注文した時点の商品名と価格」をコピーして残し、あとで値段を変えても過去の注文が変わらないようにした</dd>
+        <dt>ファイルの置き場所</dt>
+        <dd>ブラウザから開けるのは <code>public/</code> の中だけ。DBにつなぐ処理や設定ファイルは外に置いた</dd>
+        <dt>カート</dt>
+        <dd>ブラウザ側には「商品の番号と数量」だけを持たせ、価格は毎回DBから読む。送られてきた価格は信じない</dd>
+      </dl>
+    </section>
+
+    <!-- ===== 3. 実装 ===== -->
+    <section id="implementation" class="phase">
+      <div class="phase-head">
+        <span class="phase-no">3</span>
+        <div>
+          <div class="phase-en">IMPLEMENTATION</div>
+          <h2>実装 ― 10の工程を、1つずつ承認する</h2>
+        </div>
+      </div>
+
+      <h3>進め方</h3>
+      <ul class="points">
+        <li>① AI（Claude Code）が、工程ごとに「作るファイル・確かめるテスト・決めてほしいこと」を計画として出す</li>
+        <li>② 私が計画を読み、選択肢を選んだり、足りない点を指摘したりしてから承認する</li>
+        <li>③ AIが作ってテストし、すべて期待どおりなら記録（コミット）する。1つでも違えば、そこで止まる</li>
+        <li>環境準備 → 設計 → DB接続 → 商品データ → 商品一覧 → カート → 注文 → ログイン → 管理画面 → 総合テスト の10工程</li>
+      </ul>
+
+      <h3>いちばん大事なところ：在庫を減らす1行</h3>
+      <p class="code-lead"><b>このコードは</b>注文を確定するときに、在庫を確かめて減らしている所。2人が同時に最後の1個を買っても、在庫がマイナスにならない。</p>
+      <figure class="code">
+        <figcaption class="code-head"><span>src/order.php（SQLの部分）</span></figcaption>
+        <pre><code class="language-sql">-- 「在庫が足りるか」と「減らす」を1つの文で同時に行う
+UPDATE products
+   SET stock = stock - :qty
+ WHERE id = :id AND stock >= :need
+RETURNING name, price;   -- 減らしたその行から、商品名と価格を受け取る
+-- 更新された行が0件なら在庫不足。注文全体を取り消す（ROLLBACK）</code></pre>
+      </figure>
+      <ul class="points">
+        <li>カートの商品を番号の小さい順に処理し、2つの注文がお互いを待ち続ける状態（デッドロック）を避ける</li>
+        <li>1つでも在庫が足りなければ、先に減らした商品も含めて全部取り消す</li>
+        <li>確認画面を見たあとで価格が変わっていたら、注文を止めて知らせる</li>
+      </ul>
+
+      <h3>途中で変えたこと</h3>
+      <div class="issue">
+        <p><b>気づいたこと</b>「同時に注文が来ても大丈夫か」のテストが、実は同時になっていなかった。PHPの開発用サーバーは、初期設定ではリクエストを1つずつしか処理しないため</p>
+        <p><b>対応</b>AIの計画を読んだ段階で指摘し、同時に4つ処理できる設定で動かした。5人が在庫1の商品を同時に注文し、成功は1人だけ・在庫は0になることを確かめた</p>
+        <p class="todo"><b>学んだこと</b>テストが通っても、本当に確かめたいことを確かめているとは限らない。テストの「条件」まで疑って読むことが大事だと分かった</p>
+      </div>
+      <div class="issue">
+        <p><b>気づいたこと</b>ログインの失敗で、「存在しないID」と「パスワード違い」の応答時間が約0.03秒違った。この差を測れば、IDが存在するかを推測できてしまう</p>
+        <p><b>対応</b>失敗したときは、理由にかかわらず0.5秒たってから応答するようにした。差はほぼ0になり、総当たり攻撃も遅くできた</p>
+        <p class="todo"><b>学んだこと</b>計画の段階では全く想定しておらず気づいていなかった。実際に時間を測るテストを入れたから見つかった</p>
+      </div>
+      <div class="issue">
+        <p><b>気づいたこと</b>AIが設定ファイルのひな形を作ろうとしたら、「パスワードの入ったファイルは読めない」という私の禁止設定に引っかかって止まった</p>
+        <p><b>対応</b>AIは別の方法で無理やり書き込まず、下書きを作って「人間がコピーしてください」と頼んできた。私がコピーし、中身が同じことを確かめた</p>
+        <p class="todo"><b>学んだこと</b>AIに任せる範囲は、お願いではなく設定で決めておくと、決めた線をちゃんと越えない</p>
+      </div>
+    </section>
+
+    <!-- ===== 4. テスト ===== -->
+    <section id="testing" class="phase">
+      <div class="phase-head">
+        <span class="phase-no">4</span>
+        <div>
+          <div class="phase-en">TESTING</div>
+          <h2>テスト ― わざと壊しにいく <span class="status status--done">227項目 すべて合格</span></h2>
+        </div>
+      </div>
+      <p class="sub">bash と curl で、ブラウザの操作を再現するテストを書いた。テストで変えたデータは、終わったら必ず元に戻る。</p>
+      <dl class="kv">
+        <dt>公開範囲（24）</dt>
+        <dd><code>../</code> を使って設定ファイルやDBの処理を開こうとしても、すべて開けない</dd>
+        <dt>商品一覧（28）</dt>
+        <dd>DBの商品がすべて表示され、在庫0の商品だけに「売り切れ」が付く</dd>
+        <dt>カート（33）</dt>
+        <dd>0・マイナス・文字・小数・100個などの変な数量を断る。価格を書き換えて送っても、DBの価格で計算される</dd>
+        <dt>注文（50）</dt>
+        <dd>ボタンの2度押しでも注文は1件だけ。5人同時の注文でも在庫はマイナスにならない</dd>
+        <dt>ログイン（34）</dt>
+        <dd>5回失敗で15分ロック。ログインの前後でセッションの番号が変わり、古い番号では管理画面を開けない</dd>
+        <dt>管理画面（58）</dt>
+        <dd>ログインしていない人やトークンのない送信は何も変えられない。<code>&lt;script&gt;</code> 入りの商品名も、どの画面でも文字として表示される</dd>
+        <dt>見た目</dt>
+        <dd>6画面をブラウザで自分の目で確認</dd>
+      </dl>
+    </section>
+
+    <!-- ===== ふりかえり ===== -->
+    <section>
+      <h2>ふりかえり・次にやること</h2>
+      <ul>
+        <li class="todo">AIはコードを書くのがとても速く計画に沿ったコードを生成してくれていた。だからこそ、私がやるべき仕事は「計画を読み込んで、条件を疑うこと」だと感じた。</li>
+        <li class="todo">次は、商品詳細と商品検索を作る予定。仮の画像を、本物の写真に差し替える。</li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <!-- GitHubに tenori のリポジトリを公開したら、URLを確かめてから有効にする -->
+      <a class="btn btn-outline" href="https://github.com/lisa6w6asil/tenori" target="_blank" rel="noopener">GitHubでコードを見る</a>
+    </div>
+
+    <a class="back-link back-link--bottom" href="../index.html#projects">← 作品一覧へ戻る</a>
+
+  </main>
+
+  <script src="sketch-viewer.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>if (window.hljs) hljs.highlightAll();</script>
+</body>
+</html>
