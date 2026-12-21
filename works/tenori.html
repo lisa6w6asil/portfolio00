@@ -23,7 +23,7 @@
 
     <!-- ===== 概要（30秒で分かる部分） ===== -->
     <section>
-      <div class="label">03 ・ 第1弾 完成</div>
+      <div class="label">03 ・ 公開中</div>
       <h1 class="work-title">ネットショップ「tenori」</h1>
 
       <!-- スクリーンショットを tenori-img フォルダーに入れたら、下の div を差し替える:
@@ -44,13 +44,18 @@
       <p class="lead">手づくり雑貨を扱う架空のネットショップ。商品一覧・カート・注文と、ログインして商品や在庫を管理できる画面を持つ。フレームワークを使わずにPHPで書き、セキュリティ対策を「どこで・何を・なぜ守っているか」説明できることを目標にした。</p>
       <div class="summary">
         <dl class="facts">
-          <div><dt>制作期間</dt><dd>2026年12月</dd></div>
+          <div><dt>制作期間</dt><dd>2026年12月（第1弾）</dd></div>
           <div><dt>体制</dt><dd>一人 ＋ AI（Claude Code）。要件定義・承認・確認は自分</dd></div>
-          <div><dt>状態</dt><dd>公開中(注文完了画面まで誰でも見られる。在庫編集は管理者のみ)</dd></div>
+          <div><dt>状態</dt><dd>公開中（注文は1時間後に自動で取り消され、在庫が戻る。管理画面は管理者のみ）</dd></div>
         </dl>
         <ul class="chips">
-          <li>PHP 8.3</li><li>PostgreSQL 16</li><li>Ubuntu 24.04</li><li>Claude Code</li><li>Git</li><li>bash ＋ curl（テスト）</li>
+          <li>PHP 8.3</li><li>PostgreSQL 16</li><li>Ubuntu 24.04</li><li>Claude Code</li><li>Git</li><li>bash ＋ curl（テスト）</li><li>Docker</li><li>Render</li><li>Neon</li>
         </ul>
+        <!-- 公開デモ: Render(無料プラン) + Neon -->
+        <div class="demo-callout">
+          <a class="btn btn-primary" href="https://tenori.onrender.com/" target="_blank" rel="noopener">公開デモを見る</a>
+          <p>無料サーバーのため、しばらく誰も見ていないと最初の表示まで1分ほどかかることがあります。注文は模擬で、お金はかかりません。</p>
+        </div>
       </div>
     </section>
 
@@ -81,7 +86,7 @@
         <dt>守ること</dt>
         <dd>SQLインジェクション・XSS・CSRF・パスワードの保存・セッションの乗っ取り・二重注文・在庫のマイナス</dd>
         <dt>あえて入れないもの</dt>
-        <dd>本物の決済、会員登録。「守るべきところを理解する」ことに絞った</dd>
+        <dd>本物の決済、会員登録、画像のアップロード。第1弾は「守るべきところを理解する」ことに絞った</dd>
         <dt>AIとの約束</dt>
         <dd>1回に1工程だけ進める。必ず先に計画を出し、私が承認してから作る。パスワードの入った設定ファイルは、AIが読めないよう設定で禁止した</dd>
       </dl>
@@ -96,12 +101,12 @@
           <h2>設計 ― 手描きで組み立てる <span class="status">これから</span></h2>
         </div>
       </div>
-      <p class="sub todo">生成AIで、画面の流れ・テーブル・注文のしくみを描く予定。</p>
-      <!-- メモができたら、fridge.html と同じ形でここに入れる:
+      <p class="sub todo">iPadのフリーボードで、画面の流れ・テーブル・注文のしくみを描く予定。</p>
+      <!-- 手描きメモができたら、fridge.html と同じ形でここに入れる:
       <ul class="sketch-grid sketch-grid--stack">
         <li>
           <a class="sketch-card" href="tenori-img/tenori-01-flow.png">
-            <img src="tenori-img/tenori-01-flow.png" alt="画面遷移図" loading="lazy" width="814" height="352">
+            <img src="tenori-img/tenori-01-flow.png" alt="手描きの画面遷移図" loading="lazy" width="814" height="352">
             <span class="sketch-title">① 画面の流れ</span>
           </a>
           <div class="sketch-text"><p>説明</p></div>
@@ -162,7 +167,7 @@ RETURNING name, price;   -- 減らしたその行から、商品名と価格を�
       <div class="issue">
         <p><b>気づいたこと</b>ログインの失敗で、「存在しないID」と「パスワード違い」の応答時間が約0.03秒違った。この差を測れば、IDが存在するかを推測できてしまう</p>
         <p><b>対応</b>失敗したときは、理由にかかわらず0.5秒たってから応答するようにした。差はほぼ0になり、総当たり攻撃も遅くできた</p>
-        <p class="todo"><b>学んだこと</b>計画の段階では全く想定しておらず気づいていなかった。実際に時間を測るテストを入れたから見つかった</p>
+        <p class="todo"><b>学んだこと</b>計画の段階では気づいていなかった。実際に時間を測るテストを入れたから見つかった</p>
       </div>
       <div class="issue">
         <p><b>気づいたこと</b>AIが設定ファイルのひな形を作ろうとしたら、「パスワードの入ったファイルは読めない」という私の禁止設定に引っかかって止まった</p>
@@ -203,13 +208,13 @@ RETURNING name, price;   -- 減らしたその行から、商品名と価格を�
     <section>
       <h2>ふりかえり・次にやること</h2>
       <ul>
-        <li class="todo">AIはコードを書くのがとても速く計画に沿ったコードを生成してくれていた。だからこそ、私がやるべき仕事は「計画を読み込んで、条件を疑うこと」だと感じた。</li>
-        <li class="todo">次は、商品詳細と商品検索を作る予定。仮の画像を、本物の写真に差し替える。</li>
+        <li class="todo">AIはコードを計画通り迅速に生成してくれるので。 私の仕事は「計画を読み込んで、条件を疑うこと」だと感じた。</li>
+        <li class="todo">次は第2弾として、商品詳細と商品検索を作る予定。仮の画像を、本物の写真に差し替える。</li>
       </ul>
     </section>
 
     <div class="actions">
-      <!-- GitHubに tenori のリポジトリを公開したら、URLを確かめてから有効にする -->
+      <a class="btn btn-primary" href="https://tenori.onrender.com/" target="_blank" rel="noopener">デモを見る</a>
       <a class="btn btn-outline" href="https://github.com/lisa6w6asil/tenori" target="_blank" rel="noopener">GitHubでコードを見る</a>
     </div>
 
